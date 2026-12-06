@@ -1,0 +1,129 @@
+:root {
+  --dark-blue: #1B1F3B;
+  --accent-gold: #FFD35C;
+  --secondary-brown: #6B4226;
+  --light-cream: #FFF8E7;
+  --text-gray: #2B2B2B;
+  --error-red: #C0392B;
+  --success-green: #2E7D32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--light-cream);
+  font-family: Arial, sans-serif;
+  color: var(--text-gray);
+}
+
+img {
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+}
+
+h2 {
+  color: var(--secondary-brown);
+}
+
+/* Header and footer - built by layout.js */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--dark-blue);
+  padding: 10px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+header h1 {
+  color: var(--accent-gold);
+  font-size: 28px;
+  margin: 0;
+}
+
+header img {
+  height: 50px;
+}
+
+.user-box {
+  color: var(--light-cream);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+footer {
+  background-color: var(--dark-blue);
+  color: var(--light-cream);
+  text-align: center;
+  padding: 15px;
+}
+
+/* Shared form style (login, register) */
+form {
+  max-width: 450px;
+  margin: 0 auto;
+  background-color: white;
+  border: 2px solid var(--secondary-brown);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--secondary-brown);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+button {
+  margin-top: 16px;
+  padding: 10px 24px;
+  background-color: var(--accent-gold);
+  color: var(--dark-blue);
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Messages shown by JS */
+.message-error {
+  color: var(--error-red);
+}
+
+.message-success {
+  color: var(--success-green);
+}
