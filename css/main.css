@@ -17,6 +17,9 @@ body {
   background-color: var(--light-cream);
   font-family: Arial, sans-serif;
   color: var(--text-gray);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 img {
@@ -59,9 +62,18 @@ header img {
 
 .user-box {
   color: var(--light-cream);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-box button {
+  margin-top: 0;
 }
 
 main {
+  flex: 1;
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
   padding: 20px;

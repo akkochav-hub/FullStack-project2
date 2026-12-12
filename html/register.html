@@ -12,6 +12,27 @@
   <!-- Header and footer are filled by layout.js -->
   <header id="site-header"></header>
   <main>
+    <h2>הרשמה</h2>
+    <form id="registerForm">
+      <label for="fullName">שם מלא</label>
+      <input type="text" id="fullName" required>
+
+      <label for="username">שם משתמש</label>
+      <input type="text" id="username" required>
+
+      <label for="email">מייל</label>
+      <input type="email" id="email" required>
+
+      <label for="password">סיסמה</label>
+      <input type="password" id="password" required>
+
+      <label for="confirmPassword">אימות סיסמה</label>
+      <input type="password" id="confirmPassword" required>
+
+      <button type="submit">הרשמה</button>
+      <p id="message"></p>
+      <p>כבר רשום? <a href="../index.html">לכניסה</a></p>
+    </form>
   </main>
   <footer id="site-footer"></footer>
 

@@ -12,6 +12,30 @@
   <!-- Header and footer are filled by layout.js -->
   <header id="site-header"></header>
   <main>
+    <h2>תפוס כוכבים</h2>
+
+    <div id="controls">
+      <label for="level">רמה:</label>
+      <select id="level">
+        <option value="easy">קל</option>
+        <option value="medium">בינוני</option>
+        <option value="hard">קשה</option>
+      </select>
+      <button id="startBtn">התחל</button>
+    </div>
+
+    <div id="status">
+      <span>ניקוד: <b id="score">0</b></span>
+      <span>חיים: <b id="lives">3</b></span>
+      <span>שיא: <b id="best">0</b></span>
+    </div>
+
+    <div id="gameArea">
+      <div id="basket"></div>
+    </div>
+
+    <p id="message"></p>
+    <p>חצים ימינה ושמאלה להזזת הסל. תפוס ⭐ והתחמק מ-☄️</p>
   </main>
   <footer id="site-footer"></footer>
 

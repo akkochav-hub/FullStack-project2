@@ -1,5 +1,6 @@
 // Save and load users in localStorage
 
+// Return all users as one object (empty if none)
 function getAllUsers() {
   let saved = localStorage.getItem("users");
   if (saved === null) {
@@ -16,4 +17,16 @@ function getUser(username) {
     return null;
   }
   return user;
+}
+
+// Return true if this username exists, false if not
+function userExists(username) {
+  return getUser(username) !== null;
+}
+
+// Save a user (new or updated)
+function saveUser(user) {
+  let users = getAllUsers();
+  users[user.username] = user;
+  localStorage.setItem("users", JSON.stringify(users));
 }
