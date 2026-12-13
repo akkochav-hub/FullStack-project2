@@ -12,6 +12,37 @@
   <!-- Header and footer are filled by layout.js -->
   <header id="site-header"></header>
   <main>
+    <!-- Logged-in user's stats - filled by apps.js -->
+    <h2>האזור האישי</h2>
+    <section id="userStats" class="stats"></section>
+
+    <!-- Game cards - filled by apps.js -->
+    <h2>המשחקים שלנו</h2>
+    <section id="gamesList" class="games"></section>
+
+    <!-- High-score table of all users - filled by apps.js -->
+    <h2>טבלת שיאים</h2>
+    <div id="tableControls">
+      <label for="sortBy">מיון לפי:</label>
+      <select id="sortBy">
+        <option value="bestMotion">תפוס כוכבים</option>
+        <option value="bestLogic">פאזל הזזה</option>
+        <option value="loginCount">מספר כניסות</option>
+      </select>
+    </div>
+    <table id="scoresTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>שחקן</th>
+          <th>תפוס כוכבים</th>
+          <th>פאזל הזזה</th>
+          <th>כניסות</th>
+          <th>כניסה אחרונה</th>
+        </tr>
+      </thead>
+      <tbody id="scoresBody"></tbody>
+    </table>
   </main>
   <footer id="site-footer"></footer>
 

@@ -1,0 +1,125 @@
+h2 {
+  text-align: center;
+}
+
+/* User stats */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+  padding: 16px 24px;
+  text-align: center;
+  background-color: white;
+  border: 2px solid var(--secondary-brown);
+  border-radius: 10px;
+}
+
+.stat b {
+  font-size: 24px;
+  color: var(--dark-blue);
+}
+
+/* Game cards */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.game-card {
+  position: relative;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--light-cream);
+  background-color: var(--dark-blue);
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.game-card h3 {
+  margin: 8px 0;
+  color: var(--accent-gold);
+}
+
+.game-icon {
+  font-size: 48px;
+}
+
+.game-card.disabled {
+  opacity: 0.55;
+  filter: grayscale(60%);
+  cursor: not-allowed;
+}
+
+.game-card.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--light-cream);
+  background-color: var(--secondary-brown);
+  border-radius: 10px;
+}
+
+/* High-score table */
+#tableControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  padding: 10px;
+  color: var(--light-cream);
+  background-color: var(--secondary-brown);
+}
+
+td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--light-cream);
+}
+
+/* Row of the logged-in user */
+tbody tr.me {
+  font-weight: bold;
+  background-color: var(--accent-gold);
+}

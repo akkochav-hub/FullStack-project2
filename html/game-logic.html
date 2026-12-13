@@ -12,6 +12,39 @@
   <!-- Header and footer are filled by layout.js -->
   <header id="site-header"></header>
   <main>
+    <h2>פאזל הזזה</h2>
+
+    <div id="controls">
+      <label for="level">רמה:</label>
+      <select id="level">
+        <option value="3">קל (3×3)</option>
+        <option value="4">בינוני (4×4)</option>
+        <option value="5">קשה (5×5)</option>
+      </select>
+      <button id="startBtn">משחק חדש</button>
+    </div>
+
+    <div id="tools">
+      <button id="undoBtn">↶ ביטול</button>
+      <button id="hintBtn">💡 רמז</button>
+      <label><input type="checkbox" id="showNumbers"> הצג מספרים</label>
+    </div>
+
+    <div id="status">
+      <span>צעדים: <b id="moves">0</b></span>
+      <span>זמן: <b id="time">0</b> שניות</span>
+      <span>שיא: <b id="best">0</b></span>
+    </div>
+
+    <!-- Share of tiles already in their place -->
+    <div id="progress"><div id="progressBar"></div></div>
+
+    <!-- Picture pieces - built by game-logic.js -->
+    <div id="board"></div>
+
+    <p id="message"></p>
+    <p>הרכב מחדש את תמונת השמיים. לחץ על חלק שצמוד למשבצת הריקה, או השתמש בחצים.<br>
+       רמז מציג את התמונה המלאה לשתי שניות ועולה 50 נקודות.</p>
   </main>
   <footer id="site-footer"></footer>
 
