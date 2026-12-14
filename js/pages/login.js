@@ -43,3 +43,14 @@ form.addEventListener("submit", function (event) {
   setLoginCookie(user.username);
   window.location.href = "html/apps.html";
 });
+
+// Show or hide the password
+let showPassword = document.getElementById("showPassword");
+showPassword.addEventListener("change", function () {
+  let passwordInput = document.getElementById("password");
+  if (showPassword.checked) {
+    passwordInput.type = "text";
+  } else {
+    passwordInput.type = "password";
+  }
+});

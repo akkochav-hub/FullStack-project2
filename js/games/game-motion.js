@@ -19,6 +19,12 @@ let lives = 3;
 let basketX = 260;      // basket position from the left (px)
 let moveTimer = null;
 let spawnTimer = null;
+let speed = 3;            // pixels per step
+let spawnEvery = 1000;    // ms between new items
+let meteorChance = 0.2;   // share of meteors
+let paused = false;
+let pauseBtn = document.getElementById("pauseBtn");
+let stopBtn = document.getElementById("stopBtn");
 
 // Move the basket with the arrow keys
 document.addEventListener("keydown", function (event) {
@@ -35,9 +41,9 @@ document.addEventListener("keydown", function (event) {
 startBtn.addEventListener("click", function () {
   let level = levelSelect.value;
 
-  let speed = 3;            // pixels per step
-  let spawnEvery = 1000;    // ms between new items
-  let meteorChance = 0.2;   // 20% of items are meteors
+  speed = 3;
+  spawnEvery = 1000;
+  meteorChance = 0.2;
   if (level === "medium") {
     speed = 5;
     spawnEvery = 800;
@@ -55,13 +61,11 @@ startBtn.addEventListener("click", function () {
   livesText.textContent = lives;
   message.textContent = "";
   startBtn.disabled = true;
-
-  spawnTimer = setInterval(function () {
-    createItem(meteorChance);
-  }, spawnEvery);
-  moveTimer = setInterval(function () {
-    moveItems(speed);
-  }, 30);
+  pauseBtn.disabled = false;
+  stopBtn.disabled = false;
+  paused = false;
+  pauseBtn.textContent = "השהה";
+  startTimers();
 });
 
 // Create a falling star or meteor at a random place
@@ -99,8 +103,9 @@ function moveItems(speed) {
         livesText.textContent = lives;
       }
       item.remove();
-      if (lives === 0) {
+      if (lives <= 0) {
         endGame();
+        return;
       }
     } else if (top > 450) {
       item.remove();
@@ -119,13 +124,45 @@ function endGame() {
   }
 
   startBtn.disabled = false;
+  pauseBtn.disabled = true;
+  stopBtn.disabled = true;
   message.textContent = "המשחק נגמר! ניקוד: " + score;
 
   let freshUser = getUser(user.username);
+  freshUser.playsMotion = (freshUser.playsMotion || 0) + 1;
   if (score > freshUser.bestMotion) {
     freshUser.bestMotion = score;
-    saveUser(freshUser);
     bestText.textContent = score;
     message.textContent = "שיא חדש! ניקוד: " + score;
   }
+  saveUser(freshUser);
 }
+
+// Start the timers that create and move the items
+function startTimers() {
+  spawnTimer = setInterval(function () {
+    createItem(meteorChance);
+  }, spawnEvery);
+  moveTimer = setInterval(function () {
+    moveItems(speed);
+  }, 30);
+}
+
+// Pause or continue the game
+pauseBtn.addEventListener("click", function () {
+  if (paused === false) {
+    clearInterval(spawnTimer);
+    clearInterval(moveTimer);
+    paused = true;
+    pauseBtn.textContent = "המשך";
+  } else {
+    startTimers();
+    paused = false;
+    pauseBtn.textContent = "השהה";
+  }
+});
+
+// Stop the game now (a new best score is still saved)
+stopBtn.addEventListener("click", function () {
+  endGame();
+});

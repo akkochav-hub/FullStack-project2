@@ -47,7 +47,9 @@ form.addEventListener("submit", function (event) {
     loginCount: 0,
     lastLogin: "",
     bestMotion: 0,
-    bestLogic: 0
+    bestLogic: 0,
+    playsMotion: 0,
+    playsLogic: 0
   };
   saveUser(user);
 
@@ -57,4 +59,18 @@ form.addEventListener("submit", function (event) {
   setTimeout(function () {
     window.location.href = "../index.html";
   }, 2718);
+});
+
+// Show or hide both passwords
+let showPassword = document.getElementById("showPassword");
+showPassword.addEventListener("change", function () {
+  let passwordInput = document.getElementById("password");
+  let confirmInput = document.getElementById("confirmPassword");
+  if (showPassword.checked) {
+    passwordInput.type = "text";
+    confirmInput.type = "text";
+  } else {
+    passwordInput.type = "password";
+    confirmInput.type = "password";
+  }
 });

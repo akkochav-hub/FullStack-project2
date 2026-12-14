@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <link rel="icon" href="../media/images/logo.png">
+  <title>starPlay - פרטי משתמש</title>
+</head>
+<body>
+  <!-- Header and footer are filled by layout.js -->
+  <header id="site-header"></header>
+  <main>
+    <!-- Edit details - filled and saved by account.js -->
+    <h2>פרטי משתמש</h2>
+    <form id="editForm">
+      <label for="username">שם משתמש</label>
+      <input type="text" id="username" required>
+
+      <label for="fullName">שם מלא</label>
+      <input type="text" id="fullName" required>
+
+      <label for="email">מייל</label>
+      <input type="email" id="email" required>
+
+      <label for="newPassword">סיסמה חדשה (לא חובה)</label>
+      <input type="password" id="newPassword" autocomplete="new-password">
+
+      <label for="confirmPassword">אימות סיסמה חדשה</label>
+      <input type="password" id="confirmPassword" autocomplete="new-password">
+
+      <label for="currentPassword">סיסמה נוכחית - לאישור השינויים</label>
+      <input type="password" id="currentPassword" autocomplete="current-password" required>
+
+      <button type="submit">שמור שינויים</button>
+      <p id="editMessage"></p>
+    </form>
+
+    <h2>מחיקת חשבון</h2>
+    <form id="deleteForm">
+      <p class="warning">מחיקת החשבון תמחק את כל הנתונים והשיאים שלך. אי אפשר לבטל את הפעולה.</p>
+
+      <label for="deletePassword">סיסמה לאישור</label>
+      <input type="password" id="deletePassword" required>
+
+      <button type="submit" class="danger">מחק את החשבון</button>
+      <p id="deleteMessage"></p>
+    </form>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/storage.js"></script>
+  <script src="../js/common/session.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/pages/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+h2 {
+  text-align: center;
+}
+
+/* Space above the delete section */
+#editForm + h2 {
+  margin-top: 40px;
+}
+
+input:disabled {
+  background-color: #eee;
+  color: #777;
+}
+
+.warning {
+  color: var(--error-red);
+  font-weight: bold;
+}
+
+.danger {
+  background-color: var(--error-red);
+  color: white;
+}

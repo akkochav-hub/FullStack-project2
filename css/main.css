@@ -36,6 +36,7 @@ h2 {
 
 /* Header and footer - built by layout.js */
 header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -69,6 +70,41 @@ header img {
 
 .user-box button {
   margin-top: 0;
+  font-size: 14px;
+  background-color: #E8833A;
+  color: white;
+}
+
+/* Header links look like the logout button */
+.user-box a {
+  padding: 10px 24px;
+  background-color: var(--accent-gold);
+  color: var(--dark-blue);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.user-box a:hover {
+  transform: scale(1.05);
+}
+
+/* Greeting in the middle of the header */
+.user-box span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+}
+
+/* Narrow screens: greeting goes back next to the buttons */
+@media (max-width: 900px) {
+  .user-box span {
+    position: static;
+    transform: none;
+  }
 }
 
 main {
@@ -108,6 +144,47 @@ form input {
   border: 1px solid var(--secondary-brown);
   border-radius: 6px;
   font-family: inherit;
+}
+
+/* Toggle switch for showing the password */
+.show-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+}
+
+.show-password input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background-color: #ccc;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.show-password input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: white;
+  transition: right 0.2s;
+}
+
+.show-password input:checked {
+  background-color: var(--accent-gold);
+}
+
+.show-password input:checked::before {
+  right: 18px;
 }
 
 button {

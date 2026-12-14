@@ -34,7 +34,9 @@ function showUserStats() {
     { label: "כניסות לאתר", value: currentUser.loginCount },
     { label: "כניסה אחרונה", value: currentUser.lastLogin },
     { label: "שיא בתפוס כוכבים", value: currentUser.bestMotion },
-    { label: "שיא בפאזל הזזה", value: currentUser.bestLogic }
+    { label: "שיא בפאזל הזזה", value: currentUser.bestLogic },
+    { label: "משחקים בתפוס כוכבים", value: currentUser.playsMotion || 0 },
+    { label: "משחקים בפאזל הזזה", value: currentUser.playsLogic || 0 }
   ];
 
   stats.forEach(function (stat) {
@@ -119,6 +121,7 @@ function showScores(field) {
       player.fullName,
       player.bestMotion,
       player.bestLogic,
+      (player.playsMotion || 0) + (player.playsLogic || 0),
       player.loginCount,
       player.lastLogin || "-"
     ];

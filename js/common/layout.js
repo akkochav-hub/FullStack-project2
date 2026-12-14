@@ -31,7 +31,20 @@ if (username !== null) {
   userBox.className = "user-box";
 
   let name = document.createElement("span");
-  name.textContent = "שלום, " + getUser(username).fullName;
+  name.textContent = "שלום, " + getUser(username).fullName + "!";
+  userBox.appendChild(name);
+
+  // Header: links next to the logout button
+  let links = [
+    { text: "משחקים", page: "html/apps.html" },
+    { text: "פרטי משתמש", page: "html/account.html" }
+  ];
+  for (let item of links) {
+    let link = document.createElement("a");
+    link.textContent = item.text;
+    link.href = prefix + item.page;
+    userBox.appendChild(link);
+  }
 
   let logoutBtn = document.createElement("button");
   logoutBtn.textContent = "יציאה";
@@ -40,7 +53,6 @@ if (username !== null) {
     window.location.href = prefix + "index.html";
   });
 
-  userBox.appendChild(name);
   userBox.appendChild(logoutBtn);
   header.appendChild(userBox);
 }

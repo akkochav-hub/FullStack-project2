@@ -30,3 +30,10 @@ function saveUser(user) {
   users[user.username] = user;
   localStorage.setItem("users", JSON.stringify(users));
 }
+
+// Delete a user by username
+function deleteUser(username) {
+  let users = getAllUsers();
+  delete users[username];
+  localStorage.setItem("users", JSON.stringify(users));
+}

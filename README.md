@@ -14,9 +14,12 @@ Open `index.html` with Live Server in VS Code.
 - `html/apps.html` - games list and user stats
 - `html/game-motion.html` - motion game
 - `html/game-logic.html` - logic game
+- `html/account.html` - account details: edit or delete the user
 
 ## Data
 - **localStorage** - key `users`: an object of all users, by username.
+  Each user: fullName, username, email, password, failedLogins, blockedUntil,
+  loginCount, lastLogin, bestMotion, bestLogic, playsMotion, playsLogic.
 - **cookie** - `currentUser`: the logged-in username, with an expiry time.
 
 ## Structure

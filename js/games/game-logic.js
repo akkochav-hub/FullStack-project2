@@ -309,10 +309,11 @@ function endGame() {
   message.className = "message-success";
 
   let freshUser = getUser(player.username);
+  freshUser.playsLogic = (freshUser.playsLogic || 0) + 1;
   if (score > freshUser.bestLogic) {
     freshUser.bestLogic = score;
-    saveUser(freshUser);
     bestText.textContent = score;
     message.textContent = "שיא חדש! " + message.textContent;
   }
+  saveUser(freshUser);
 }
