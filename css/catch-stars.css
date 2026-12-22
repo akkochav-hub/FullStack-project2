@@ -1,4 +1,4 @@
-h2, #message {
+h2, #message, #instructions {
   text-align: center;
 }
 
@@ -14,28 +14,92 @@ h2, #message {
   margin-top: 0;
 }
 
+/* Width and height come from catch-stars.js */
 #gameArea {
   position: relative;
-  height: 450px;
-  max-width: 600px;
   margin: 0 auto;
   background-color: var(--dark-blue);
   border-radius: 10px;
   overflow: hidden;
 }
 
+/* Size and place come from catch-stars.js */
 #basket {
   position: absolute;
-  bottom: 10px;
-  left: 260px;
-  width: 80px;
-  height: 20px;
   background-color: var(--accent-gold);
   border-radius: 10px;
 }
 
-/* Falling items - created by catch-stars.js */
-.star, .meteor {
+/* Falling objects - created by catch-stars.js */
+.falling-object {
   position: absolute;
-  font-size: 28px;
+  text-align: center;
+}
+
+/* Settings window, in the middle of the game area */
+.hidden {
+  display: none !important;
+}
+
+#settingsOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+#settingsPanel {
+  width: 85%;
+  max-width: 420px;
+  background-color: var(--light-cream);
+  border: 2px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+#settingsPanel h3 {
+  margin: 0 0 8px;
+  color: var(--secondary-brown);
+}
+
+.settings-label {
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.choices button {
+  margin-top: 0;
+  padding: 6px 14px;
+  background-color: white;
+  border: 2px solid transparent;
+  font-size: 15px;
+}
+
+.choices button.selected {
+  border-color: var(--secondary-brown);
+  background-color: var(--accent-gold);
+}
+
+.settings-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.settings-buttons button {
+  margin-top: 0;
+}
+
+button.secondary {
+  background-color: #ddd;
 }

@@ -16,7 +16,7 @@
 - ‏`index.html` ‏- כניסה
 - ‏`html/register.html` ‏- הרשמה
 - ‏`html/apps.html` ‏- רשימת המשחקים ונתוני המשתמש
-- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה)
+- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה ופריטים)
 - ‏`html/slide-puzzle.html` ‏- פאזל הזזה (משחק לוגיקה)
 - ‏`html/account.html` ‏- פרטי משתמש: שם, מייל וסיסמה
 
@@ -24,6 +24,7 @@
 - ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי `id` קבוע.
   לכל משתמש: id, username, fullName, email, password, failedLogins, blockedUntil,
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }.
+  settings: { catchStars: { level, good, bad } } - נשמר מחלון ההגדרות של המשחק.
   המפתח `nextUserId`: ה-id של המשתמש החדש הבא.
   כל הגישה לנתונים עוברת דרך פונקציות העזר ב-`js/common/storage.js`.
 - ‏**עוגייה** ‏- `currentUserId`: ה-id של המשתמש המחובר, לשעה.

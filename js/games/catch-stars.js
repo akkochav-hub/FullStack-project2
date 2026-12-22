@@ -1,13 +1,15 @@
-// Catch Stars - catch falling stars with the basket, avoid the meteors
+// Catch Stars - catch the good falling objects with the basket, avoid the bad ones
 //
 // The code has three parts:
 //   game state - plain variables and objects, no page elements
 //   game logic - changes only the state (moving, catching, scoring)
 //   drawing    - copies the state to the page, decides nothing
+//
+// Every size and every option is defined once, here.
 
 let currentUser = requireLogin();
 
-// ---------- sizes (pixels) - must match catch-stars.css ----------
+// ---------- sizes (pixels) - the page takes them from here ----------
 const AREA_WIDTH = 600;
 const AREA_HEIGHT = 450;
 const BASKET_WIDTH = 80;
@@ -19,11 +21,27 @@ const BASKET_STEP = 20;          // pixels per arrow key press
 const FRAME_MS = 30;             // the game moves every 30 ms
 const START_LIVES = 3;
 
+// ---------- options for the settings window ----------
 const LEVELS = {
-  easy:   { fallSpeed: 3, newObjectEveryMs: 1000, meteorChance: 0.2 },
-  medium: { fallSpeed: 5, newObjectEveryMs: 800,  meteorChance: 0.3 },
-  hard:   { fallSpeed: 7, newObjectEveryMs: 600,  meteorChance: 0.4 }
+  easy:   { name: "קל",     fallSpeed: 3, newObjectEveryMs: 1000, badChance: 0.2 },
+  medium: { name: "בינוני", fallSpeed: 5, newObjectEveryMs: 800,  badChance: 0.3 },
+  hard:   { name: "קשה",    fallSpeed: 7, newObjectEveryMs: 600,  badChance: 0.4 }
 };
+
+const GOOD_OBJECTS = {
+  star:    { name: "כוכב",  emoji: "⭐" },
+  apple:   { name: "תפוח",  emoji: "🍎" },
+  diamond: { name: "יהלום", emoji: "💎" }
+};
+
+const BAD_OBJECTS = {
+  meteor:  { name: "מטאור", emoji: "☄️" },
+  bomb:    { name: "פצצה",  emoji: "💣" },
+  virus:   { name: "חיידק", emoji: "🦠" }
+};
+
+// The game as it was first built. A user's saved choices replace these.
+const DEFAULT_SETTINGS = { level: "easy", good: "star", bad: "meteor" };
 
 // ---------- page elements ----------
 let gameArea = document.getElementById("gameArea");
@@ -32,22 +50,30 @@ let scoreText = document.getElementById("score");
 let livesText = document.getElementById("lives");
 let bestText = document.getElementById("best");
 let messageText = document.getElementById("message");
-let levelSelect = document.getElementById("level");
 let startButton = document.getElementById("startBtn");
 let pauseButton = document.getElementById("pauseBtn");
 let stopButton = document.getElementById("stopBtn");
+let settingsButton = document.getElementById("settingsBtn");
+let settingsOverlay = document.getElementById("settingsOverlay");
+let levelNameText = document.getElementById("levelName");
+let instructionsText = document.getElementById("instructions");
 
 // ---------- game state ----------
-let level = LEVELS.easy;
+let settings = loadSettings();
+let draftSettings = null;        // choices in the open settings window
+let level = LEVELS[settings.level];
 let score = 0;
 let lives = START_LIVES;
 let basketX = (AREA_WIDTH - BASKET_WIDTH) / 2;
-let fallingObjects = [];         // each: { type: "star" / "meteor", x, y, element }
+let fallingObjects = [];         // each: { type: "good" / "bad", x, y, element }
 let isRunning = false;
 let isPaused = false;
 let frameTimer = null;
 let newObjectTimer = null;
 
+setPageSizes();
+buildSettingsChoices();
+applySettings();
 if (currentUser !== null) {
   bestText.textContent = currentUser.games.catchStars.best;
 }
@@ -84,10 +110,13 @@ pauseButton.addEventListener("click", function () {
 
 stopButton.addEventListener("click", endGame);
 
+settingsButton.addEventListener("click", openSettings);
+document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettings);
+
 // ---------- game logic (state only) ----------
 
 function startGame() {
-  level = LEVELS[levelSelect.value];
   score = 0;
   lives = START_LIVES;
   basketX = (AREA_WIDTH - BASKET_WIDTH) / 2;
@@ -106,7 +135,7 @@ function moveBasket(step) {
 
 // A new star or meteor at a random place at the top
 function addFallingObject() {
-  let type = Math.random() < level.meteorChance ? "meteor" : "star";
+  let type = Math.random() < level.badChance ? "bad" : "good";
   let x = Math.floor(Math.random() * (AREA_WIDTH - OBJECT_SIZE));
   fallingObjects.push({ type: type, x: x, y: 0, element: null });
 }
@@ -119,7 +148,7 @@ function updateGame() {
     object.y += level.fallSpeed;
 
     if (isCaught(object)) {
-      if (object.type === "star") {
+      if (object.type === "good") {
         score++;
       } else {
         lives = Math.max(lives - 1, 0);
@@ -191,7 +220,7 @@ function drawGame() {
   let shownElements = fallingObjects.map(function (object) {
     return object.element;
   });
-  for (let element of gameArea.querySelectorAll(".star, .meteor")) {
+  for (let element of gameArea.querySelectorAll(".falling-object")) {
     if (!shownElements.includes(element)) {
       element.remove();
     }
@@ -210,6 +239,7 @@ function drawGame() {
   livesText.textContent = lives;
 
   startButton.disabled = isRunning;
+  settingsButton.disabled = isRunning;
   pauseButton.disabled = !isRunning;
   stopButton.disabled = !isRunning;
   pauseButton.textContent = isPaused ? "המשך" : "השהה";
@@ -217,7 +247,100 @@ function drawGame() {
 
 function createObjectElement(type) {
   let element = document.createElement("div");
-  element.className = type;
-  element.textContent = type === "star" ? "⭐" : "☄️";
+  element.className = "falling-object";
+  element.style.width = OBJECT_SIZE + "px";
+  element.style.height = OBJECT_SIZE + "px";
+  element.style.fontSize = Math.round(OBJECT_SIZE * 0.9) + "px";
+  element.style.lineHeight = OBJECT_SIZE + "px";
+  element.textContent = emojiFor(type);
   return element;
+}
+
+function emojiFor(type) {
+  if (type === "good") {
+    return GOOD_OBJECTS[settings.good].emoji;
+  }
+  return BAD_OBJECTS[settings.bad].emoji;
+}
+
+// Sizes of the game area and the basket, from the constants above
+function setPageSizes() {
+  gameArea.style.width = AREA_WIDTH + "px";
+  gameArea.style.height = AREA_HEIGHT + "px";
+  basketElement.style.width = BASKET_WIDTH + "px";
+  basketElement.style.height = BASKET_HEIGHT + "px";
+  basketElement.style.bottom = BASKET_BOTTOM_GAP + "px";
+}
+
+// ---------- settings ----------
+
+// The user's saved choices, filled up with the defaults
+function loadSettings() {
+  let saved = {};
+  if (currentUser !== null && currentUser.settings && currentUser.settings.catchStars) {
+    saved = currentUser.settings.catchStars;
+  }
+  return Object.assign({}, DEFAULT_SETTINGS, saved);
+}
+
+// Use the current settings: level, texts and the look of the objects
+function applySettings() {
+  level = LEVELS[settings.level];
+  levelNameText.textContent = level.name;
+  instructionsText.textContent = "חצים ימינה ושמאלה להזזת הסל. תפוס " +
+    GOOD_OBJECTS[settings.good].emoji + " והתחמק מ-" + BAD_OBJECTS[settings.bad].emoji;
+}
+
+// One button for every option - the lists above are the only source
+function buildSettingsChoices() {
+  buildChoices("levelChoices", "level", LEVELS, function (option) {
+    return option.name;
+  });
+  buildChoices("goodChoices", "good", GOOD_OBJECTS, function (option) {
+    return option.emoji + " " + option.name;
+  });
+  buildChoices("badChoices", "bad", BAD_OBJECTS, function (option) {
+    return option.emoji + " " + option.name;
+  });
+}
+
+function buildChoices(boxId, settingKey, options, labelOf) {
+  let box = document.getElementById(boxId);
+  for (let key in options) {
+    let button = document.createElement("button");
+    button.textContent = labelOf(options[key]);
+    button.dataset.key = key;
+    button.addEventListener("click", function () {
+      draftSettings[settingKey] = key;
+      markSelected(box, key);
+    });
+    box.appendChild(button);
+  }
+}
+
+function markSelected(box, selectedKey) {
+  for (let button of box.children) {
+    button.classList.toggle("selected", button.dataset.key === selectedKey);
+  }
+}
+
+function openSettings() {
+  draftSettings = Object.assign({}, settings);
+  markSelected(document.getElementById("levelChoices"), draftSettings.level);
+  markSelected(document.getElementById("goodChoices"), draftSettings.good);
+  markSelected(document.getElementById("badChoices"), draftSettings.bad);
+  settingsOverlay.classList.remove("hidden");
+}
+
+function saveSettings() {
+  settings = draftSettings;
+  saveGameSettings(currentUser.id, "catchStars", settings);
+  applySettings();
+  closeSettings();
+}
+
+// Cancel: the choices in the window are dropped
+function closeSettings() {
+  draftSettings = null;
+  settingsOverlay.classList.add("hidden");
 }

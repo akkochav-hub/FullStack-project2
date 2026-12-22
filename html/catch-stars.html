@@ -15,29 +15,48 @@
     <h2>תפוס כוכבים</h2>
 
     <div id="controls">
-      <label for="level">רמה:</label>
-      <select id="level">
-        <option value="easy">קל</option>
-        <option value="medium">בינוני</option>
-        <option value="hard">קשה</option>
-      </select>
+      <button id="settingsBtn">⚙️ הגדרות משחק</button>
       <button id="startBtn">התחל</button>
       <button id="pauseBtn" disabled>השהה</button>
       <button id="stopBtn" disabled>הפסק</button>
     </div>
 
+    <!-- Numbers are filled by catch-stars.js -->
     <div id="status">
-      <span>ניקוד: <b id="score">0</b></span>
-      <span>חיים: <b id="lives">3</b></span>
-      <span>שיא: <b id="best">0</b></span>
+      <span>רמה: <b id="levelName"></b></span>
+      <span>ניקוד: <b id="score"></b></span>
+      <span>חיים: <b id="lives"></b></span>
+      <span>שיא: <b id="best"></b></span>
     </div>
 
+    <!-- Sizes are set by catch-stars.js, from one set of constants -->
     <div id="gameArea">
       <div id="basket"></div>
+
+      <!-- Settings window - the choices are built by catch-stars.js -->
+      <div id="settingsOverlay" class="hidden">
+        <div id="settingsPanel">
+          <h3>הגדרות משחק</h3>
+
+          <p class="settings-label">רמה</p>
+          <div id="levelChoices" class="choices"></div>
+
+          <p class="settings-label">פריט לתפוס</p>
+          <div id="goodChoices" class="choices"></div>
+
+          <p class="settings-label">פריט להתחמק ממנו</p>
+          <div id="badChoices" class="choices"></div>
+
+          <div class="settings-buttons">
+            <button id="saveSettingsBtn">שמור</button>
+            <button id="cancelSettingsBtn" class="secondary">בטל</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <p id="message"></p>
-    <p>חצים ימינה ושמאלה להזזת הסל. תפוס ⭐ והתחמק מ-☄️</p>
+    <p id="instructions"></p>
   </main>
   <footer id="site-footer"></footer>
 

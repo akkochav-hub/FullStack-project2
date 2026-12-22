@@ -14,7 +14,7 @@ Open `index.html` with Live Server in VS Code.
 - `index.html` - login
 - `html/register.html` - registration
 - `html/apps.html` - games list and user stats
-- `html/catch-stars.html` - Catch Stars (motion game)
+- `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level and objects)
 - `html/slide-puzzle.html` - Slide Puzzle (logic game)
 - `html/account.html` - account details: name, email and password
 
@@ -22,6 +22,7 @@ Open `index.html` with Live Server in VS Code.
 - **localStorage** - key `users`: an object of all users, by a permanent `id`.
   Each user: id, username, fullName, email, password, failedLogins, blockedUntil,
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }.
+  settings: { catchStars: { level, good, bad } } - saved from the game's settings window.
   Key `nextUserId`: the id for the next new user.
   All access goes through the helper functions in `js/common/storage.js`.
 - **cookie** - `currentUserId`: the logged-in user's id, for one hour.

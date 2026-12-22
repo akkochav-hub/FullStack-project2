@@ -6,7 +6,8 @@
 // Each user:
 //   id (permanent), username (permanent), fullName, email, password,
 //   failedLogins, blockedUntil, loginCount, lastLogin,
-//   games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }
+//   games: { catchStars: { best, plays }, slidePuzzle: { best, plays } },
+//   settings: { catchStars: {...} } - only after the user saves game settings
 
 const MIN_PASSWORD_LENGTH = 6;
 const MAX_FAILED_LOGINS = 3;
@@ -192,5 +193,15 @@ function updateDetails(id, fullName, email, newPassword) {
     if (newPassword !== "") {
       user.password = newPassword;
     }
+  });
+}
+
+// Keep a user's settings for one game (the game decides what is inside)
+function saveGameSettings(id, gameKey, gameSettings) {
+  return updateUser(id, function (user) {
+    if (user.settings === undefined) {
+      user.settings = {};
+    }
+    user.settings[gameKey] = gameSettings;
   });
 }
