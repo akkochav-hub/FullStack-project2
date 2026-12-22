@@ -1,7 +1,6 @@
-// Logic game - sliding picture puzzle: put the pieces of the sky back in order
+// Slide Puzzle - sliding picture puzzle: put the pieces of the sky back in order
 
-requireLogin();
-let player = getUser(getLoginUser());
+let currentUser = requireLogin();
 
 let board = document.getElementById("board");
 let movesText = document.getElementById("moves");
@@ -25,8 +24,8 @@ let hints = 0;
 let clockTimer = null;  // starts on the first move
 let playing = false;
 
-if (player !== null) {
-  bestText.textContent = player.bestLogic;
+if (currentUser !== null) {
+  bestText.textContent = currentUser.games.slidePuzzle.best;
 }
 
 startBtn.addEventListener("click", startGame);
@@ -308,12 +307,9 @@ function endGame() {
                         seconds + " שניות. ניקוד: " + score;
   message.className = "message-success";
 
-  let freshUser = getUser(player.username);
-  freshUser.playsLogic = (freshUser.playsLogic || 0) + 1;
-  if (score > freshUser.bestLogic) {
-    freshUser.bestLogic = score;
+  let isNewBest = recordGameResult(currentUser.id, "slidePuzzle", score);
+  if (isNewBest) {
     bestText.textContent = score;
     message.textContent = "שיא חדש! " + message.textContent;
   }
-  saveUser(freshUser);
 }

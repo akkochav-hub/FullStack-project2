@@ -1,66 +1,71 @@
 // Build the shared header and footer on every page
 
 // "../" for pages inside html/, "" for index.html
-let prefix = "";
-if (window.location.pathname.includes("html/")) {
-  prefix = "../";
-}
+const PATH_PREFIX = window.location.pathname.includes("html/") ? "../" : "";
 
-// Header: logo and site name (link to the games page)
-let header = document.getElementById("site-header");
+buildHeader();
+buildFooter();
 
-let brand = document.createElement("a");
-brand.className = "brand";
-brand.href = prefix + "html/apps.html";
+// Logo and site name; for a logged-in user also a greeting and buttons
+function buildHeader() {
+  let header = document.getElementById("site-header");
 
-let logo = document.createElement("img");
-logo.src = prefix + "media/images/logo.png";
-logo.alt = "starPlay logo";
+  let brand = document.createElement("a");
+  brand.className = "brand";
+  brand.href = PATH_PREFIX + "html/apps.html";
 
-let title = document.createElement("h1");
-title.textContent = "starPlay";
+  let logo = document.createElement("img");
+  logo.src = PATH_PREFIX + "media/images/logo.png";
+  logo.alt = "starPlay logo";
 
-brand.appendChild(logo);
-brand.appendChild(title);
-header.appendChild(brand);
+  let siteName = document.createElement("h1");
+  siteName.textContent = "starPlay";
 
-// Header: greeting and logout button (only when logged in)
-let username = getLoginUser();
-if (username !== null) {
+  brand.appendChild(logo);
+  brand.appendChild(siteName);
+  header.appendChild(brand);
+
+  let user = getLoggedInUser();
+  if (user === null) {
+    return;
+  }
+
   let userBox = document.createElement("div");
   userBox.className = "user-box";
 
-  let name = document.createElement("span");
-  name.textContent = "שלום, " + getUser(username).fullName + "!";
-  userBox.appendChild(name);
+  let greeting = document.createElement("span");
+  greeting.textContent = "שלום, " + user.fullName + "!";
+  userBox.appendChild(greeting);
 
-  // Header: links next to the logout button
-  let links = [
+  let headerLinks = [
     { text: "משחקים", page: "html/apps.html" },
     { text: "פרטי משתמש", page: "html/account.html" }
   ];
-  for (let item of links) {
+  for (let headerLink of headerLinks) {
     let link = document.createElement("a");
-    link.textContent = item.text;
-    link.href = prefix + item.page;
+    link.textContent = headerLink.text;
+    link.href = PATH_PREFIX + headerLink.page;
     userBox.appendChild(link);
   }
 
-  let logoutBtn = document.createElement("button");
-  logoutBtn.textContent = "יציאה";
-  logoutBtn.addEventListener("click", function () {
-    clearLoginCookie();
-    window.location.href = prefix + "index.html";
-  });
+  let logoutButton = document.createElement("button");
+  logoutButton.textContent = "יציאה";
+  logoutButton.addEventListener("click", logout);
+  userBox.appendChild(logoutButton);
 
-  userBox.appendChild(logoutBtn);
   header.appendChild(userBox);
 }
 
-// Footer
-let footer = document.getElementById("site-footer");
+// replace() instead of href: the page we leave is not kept in the history,
+// so the Back button can't return to it
+function logout() {
+  clearLoginCookie();
+  window.location.replace(PATH_PREFIX + "index.html");
+}
 
-let copy = document.createElement("p");
-copy.textContent = "© 2026 starPlay - עקיבא כוכב וישי שלמה תירם";
-
-footer.appendChild(copy);
+function buildFooter() {
+  let footer = document.getElementById("site-footer");
+  let copyright = document.createElement("p");
+  copyright.textContent = "© 2026 starPlay - עקיבא כוכב וישי שלמה תירם";
+  footer.appendChild(copyright);
+}

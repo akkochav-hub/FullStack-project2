@@ -18,7 +18,7 @@ h2, p {
   cursor: pointer;
 }
 
-/* Progress bar - width set by game-logic.js */
+/* Progress bar - width set by slide-puzzle.js */
 #progress {
   max-width: 420px;
   height: 22px;

@@ -34,7 +34,7 @@ h2, #message {
   border-radius: 10px;
 }
 
-/* Falling items - created by game-motion.js */
+/* Falling items - created by catch-stars.js */
 .star, .meteor {
   position: absolute;
   font-size: 28px;

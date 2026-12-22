@@ -1,12 +1,11 @@
 // Games page - user stats, game cards and high-score table
 
-requireLogin();
-let currentUser = getUser(getLoginUser());
+let currentUser = requireLogin();
 
 // All games on the site. page = null means "still in development"
 let games = [
-  { title: "תפוס כוכבים", icon: "⭐", info: "משחק תנועה - תפוס כוכבים והתחמק ממטאורים", page: "game-motion.html" },
-  { title: "פאזל הזזה", icon: "🧩", info: "משחק לוגיקה - הרכב מחדש את תמונת השמיים", page: "game-logic.html" },
+  { title: "תפוס כוכבים", icon: "⭐", info: "משחק תנועה - תפוס כוכבים והתחמק ממטאורים", page: "catch-stars.html" },
+  { title: "פאזל הזזה", icon: "🧩", info: "משחק לוגיקה - הרכב מחדש את תמונת השמיים", page: "slide-puzzle.html" },
   { title: "זיכרון קלפים", icon: "🃏", info: "מצא את כל הזוגות", page: null },
   { title: "שולה מוקשים", icon: "💣", info: "גלה את כל המשבצות בלי לפגוע במוקש", page: null },
   { title: "איקס עיגול", icon: "❌", info: "שלושה בשורה נגד המחשב", page: null },
@@ -19,7 +18,7 @@ let medals = ["🥇", "🥈", "🥉"];
 if (currentUser !== null) {
   showUserStats();
   showGames();
-  showScores("bestMotion");
+  showScores("catchStars");
 }
 
 // Sort the table again when the user picks another field
@@ -33,10 +32,10 @@ function showUserStats() {
   let stats = [
     { label: "כניסות לאתר", value: currentUser.loginCount },
     { label: "כניסה אחרונה", value: currentUser.lastLogin },
-    { label: "שיא בתפוס כוכבים", value: currentUser.bestMotion },
-    { label: "שיא בפאזל הזזה", value: currentUser.bestLogic },
-    { label: "משחקים בתפוס כוכבים", value: currentUser.playsMotion || 0 },
-    { label: "משחקים בפאזל הזזה", value: currentUser.playsLogic || 0 }
+    { label: "שיא בתפוס כוכבים", value: currentUser.games.catchStars.best },
+    { label: "שיא בפאזל הזזה", value: currentUser.games.slidePuzzle.best },
+    { label: "משחקים בתפוס כוכבים", value: currentUser.games.catchStars.plays },
+    { label: "משחקים בפאזל הזזה", value: currentUser.games.slidePuzzle.plays }
   ];
 
   stats.forEach(function (stat) {
@@ -95,11 +94,19 @@ function showGames() {
   });
 }
 
-// Fill the table with all users, sorted from high to low by one field
-function showScores(field) {
-  let players = Object.values(getAllUsers());
+// The number a player is sorted by: a game's best score, or the login count
+function sortValue(player, sortKey) {
+  if (sortKey === "loginCount") {
+    return player.loginCount;
+  }
+  return player.games[sortKey].best;
+}
+
+// Fill the table with all users, sorted from high to low
+function showScores(sortKey) {
+  let players = getUsersList();
   players.sort(function (a, b) {
-    return b[field] - a[field];
+    return sortValue(b, sortKey) - sortValue(a, sortKey);
   });
 
   let tableBody = document.getElementById("scoresBody");
@@ -107,7 +114,7 @@ function showScores(field) {
 
   players.forEach(function (player, index) {
     let row = document.createElement("tr");
-    if (player.username === currentUser.username) {
+    if (player.id === currentUser.id) {
       row.className = "me";
     }
 
@@ -119,9 +126,9 @@ function showScores(field) {
     let cells = [
       place,
       player.fullName,
-      player.bestMotion,
-      player.bestLogic,
-      (player.playsMotion || 0) + (player.playsLogic || 0),
+      player.games.catchStars.best,
+      player.games.slidePuzzle.best,
+      player.games.catchStars.plays + player.games.slidePuzzle.plays,
       player.loginCount,
       player.lastLogin || "-"
     ];

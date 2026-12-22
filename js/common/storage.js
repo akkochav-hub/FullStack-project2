@@ -1,39 +1,196 @@
-// Save and load users in localStorage
+// Users in localStorage - every read and write of user data goes through here
+//
+// key "users":      an object of all users, by id: { "1": {...}, "2": {...} }
+// key "nextUserId": the id the next new user will get
+//
+// Each user:
+//   id (permanent), username (permanent), fullName, email, password,
+//   failedLogins, blockedUntil, loginCount, lastLogin,
+//   games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }
 
-// Return all users as one object (empty if none)
-function getAllUsers() {
+const MIN_PASSWORD_LENGTH = 6;
+const MAX_FAILED_LOGINS = 3;
+const BLOCK_MINUTES = 5;
+const GAME_KEYS = ["catchStars", "slidePuzzle"];
+
+// ---------- low level: the whole users object ----------
+
+// Return the object of all users, by id (empty if none)
+function loadUsers() {
   let saved = localStorage.getItem("users");
   if (saved === null) {
     return {};
   }
-  return JSON.parse(saved);
+  return upgradeOldData(JSON.parse(saved));
 }
 
-// Return one user by username, or null if not found
-function getUser(username) {
-  let users = getAllUsers();
-  let user = users[username];
+// Save the object of all users
+function saveUsers(users) {
+  localStorage.setItem("users", JSON.stringify(users));
+}
+
+// Data from the first version was keyed by username, with fields like
+// bestMotion. Move it once to the new form, keeping all scores.
+function upgradeOldData(users) {
+  let list = Object.values(users);
+  let isOld = list.length > 0 && list[0].id === undefined;
+  if (!isOld) {
+    return users;
+  }
+
+  let upgraded = {};
+  for (let old of list) {
+    let id = takeNextUserId();
+    upgraded[id] = {
+      id: id,
+      username: old.username,
+      fullName: old.fullName,
+      email: old.email,
+      password: old.password,
+      failedLogins: old.failedLogins || 0,
+      blockedUntil: old.blockedUntil || 0,
+      loginCount: old.loginCount || 0,
+      lastLogin: old.lastLogin || "",
+      games: {
+        catchStars: { best: old.bestMotion || 0, plays: old.playsMotion || 0 },
+        slidePuzzle: { best: old.bestLogic || 0, plays: old.playsLogic || 0 }
+      }
+    };
+  }
+  saveUsers(upgraded);
+  return upgraded;
+}
+
+// Return a new id and move the counter forward
+function takeNextUserId() {
+  let next = Number(localStorage.getItem("nextUserId")) || 1;
+  localStorage.setItem("nextUserId", next + 1);
+  return String(next);
+}
+
+// ---------- reading ----------
+
+// Return one user by id, or null
+function getUserById(id) {
+  let user = loadUsers()[id];
   if (user === undefined) {
     return null;
   }
   return user;
 }
 
-// Return true if this username exists, false if not
-function userExists(username) {
-  return getUser(username) !== null;
+// Return one user by username, or null
+function findUserByUsername(username) {
+  let list = Object.values(loadUsers());
+  let found = list.find(function (user) {
+    return user.username === username;
+  });
+  if (found === undefined) {
+    return null;
+  }
+  return found;
 }
 
-// Save a user (new or updated)
-function saveUser(user) {
-  let users = getAllUsers();
-  users[user.username] = user;
-  localStorage.setItem("users", JSON.stringify(users));
+// Return all users as an array (for the high-score table)
+function getUsersList() {
+  return Object.values(loadUsers());
 }
 
-// Delete a user by username
-function deleteUser(username) {
-  let users = getAllUsers();
-  delete users[username];
-  localStorage.setItem("users", JSON.stringify(users));
+// ---------- rules that need no storage ----------
+
+// Starts with a letter, at least 3 characters, English letters and digits only
+function isValidUsername(username) {
+  return /^[a-zA-Z][a-zA-Z0-9]{2,}$/.test(username);
+}
+
+function isLongEnoughPassword(password) {
+  return password.length >= MIN_PASSWORD_LENGTH;
+}
+
+// Minutes until the block ends (0 = not blocked)
+function blockedMinutesLeft(user) {
+  let msLeft = user.blockedUntil - Date.now();
+  if (msLeft <= 0) {
+    return 0;
+  }
+  return Math.ceil(msLeft / 60000);
+}
+
+// ---------- actions: each one loads, changes one user and saves ----------
+
+// Load the users, let change(user) update one user, save. Returns the user.
+function updateUser(id, change) {
+  let users = loadUsers();
+  let user = users[id];
+  change(user);
+  saveUsers(users);
+  return user;
+}
+
+// Create and save a new user. Returns the new user.
+function createUser(fullName, username, email, password) {
+  let users = loadUsers();
+  let id = takeNextUserId();
+  users[id] = {
+    id: id,
+    username: username,
+    fullName: fullName,
+    email: email,
+    password: password,
+    failedLogins: 0,
+    blockedUntil: 0,
+    loginCount: 0,
+    lastLogin: "",
+    games: {
+      catchStars: { best: 0, plays: 0 },
+      slidePuzzle: { best: 0, plays: 0 }
+    }
+  };
+  saveUsers(users);
+  return users[id];
+}
+
+// A successful login: reset failures, count it, keep the time
+function recordLogin(id) {
+  return updateUser(id, function (user) {
+    user.failedLogins = 0;
+    user.loginCount++;
+    user.lastLogin = new Date().toLocaleString("he-IL");
+  });
+}
+
+// A wrong password: count it, and block after too many in a row
+function recordFailedLogin(id) {
+  return updateUser(id, function (user) {
+    user.failedLogins++;
+    if (user.failedLogins >= MAX_FAILED_LOGINS) {
+      user.blockedUntil = Date.now() + BLOCK_MINUTES * 60000;
+      user.failedLogins = 0;
+    }
+  });
+}
+
+// End of a game: count it, keep a new best. Returns true for a new best.
+function recordGameResult(id, gameKey, score) {
+  let isNewBest = false;
+  updateUser(id, function (user) {
+    let game = user.games[gameKey];
+    game.plays++;
+    if (score > game.best) {
+      game.best = score;
+      isNewBest = true;
+    }
+  });
+  return isNewBest;
+}
+
+// Change name, email and (if given) password. The username stays.
+function updateDetails(id, fullName, email, newPassword) {
+  return updateUser(id, function (user) {
+    user.fullName = fullName;
+    user.email = email;
+    if (newPassword !== "") {
+      user.password = newPassword;
+    }
+  });
 }

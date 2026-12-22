@@ -14,15 +14,17 @@ Open `index.html` with Live Server in VS Code.
 - `index.html` - login
 - `html/register.html` - registration
 - `html/apps.html` - games list and user stats
-- `html/game-motion.html` - motion game
-- `html/game-logic.html` - logic game
-- `html/account.html` - account details: edit or delete the user
+- `html/catch-stars.html` - Catch Stars (motion game)
+- `html/slide-puzzle.html` - Slide Puzzle (logic game)
+- `html/account.html` - account details: name, email and password
 
 ## Data
-- **localStorage** - key `users`: an object of all users, by username.
-  Each user: fullName, username, email, password, failedLogins, blockedUntil,
-  loginCount, lastLogin, bestMotion, bestLogic, playsMotion, playsLogic.
-- **cookie** - `currentUser`: the logged-in username, with an expiry time.
+- **localStorage** - key `users`: an object of all users, by a permanent `id`.
+  Each user: id, username, fullName, email, password, failedLogins, blockedUntil,
+  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }.
+  Key `nextUserId`: the id for the next new user.
+  All access goes through the helper functions in `js/common/storage.js`.
+- **cookie** - `currentUserId`: the logged-in user's id, for one hour.
 
 ## Structure
 - `css/` - `main.css` (shared) + one file per page
@@ -34,6 +36,7 @@ Open `index.html` with Live Server in VS Code.
 No libraries - plain HTML, CSS and JavaScript only.
 
 ## Known issues and solutions
+All fixed (22.12.2026), after the project review.
 - **Back button after logout** - the browser can show a protected page from its cache.
   Solution: log out with `location.replace`, and check the login again on `pageshow`.
 - **Storage access order** - some pages read users before cheap local checks.

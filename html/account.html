@@ -12,11 +12,11 @@
   <!-- Header and footer are filled by layout.js -->
   <header id="site-header"></header>
   <main>
-    <!-- Edit details - filled and saved by account.js -->
+    <!-- Account details - filled and saved by account.js -->
     <h2>פרטי משתמש</h2>
-    <form id="editForm">
-      <label for="username">שם משתמש</label>
-      <input type="text" id="username" required>
+    <form id="accountForm">
+      <label for="username">שם משתמש (קבוע)</label>
+      <input type="text" id="username" disabled>
 
       <label for="fullName">שם מלא</label>
       <input type="text" id="fullName" required>
@@ -34,18 +34,7 @@
       <input type="password" id="currentPassword" autocomplete="current-password" required>
 
       <button type="submit">שמור שינויים</button>
-      <p id="editMessage"></p>
-    </form>
-
-    <h2>מחיקת חשבון</h2>
-    <form id="deleteForm">
-      <p class="warning">מחיקת החשבון תמחק את כל הנתונים והשיאים שלך. אי אפשר לבטל את הפעולה.</p>
-
-      <label for="deletePassword">סיסמה לאישור</label>
-      <input type="password" id="deletePassword" required>
-
-      <button type="submit" class="danger">מחק את החשבון</button>
-      <p id="deleteMessage"></p>
+      <p id="message"></p>
     </form>
   </main>
   <footer id="site-footer"></footer>

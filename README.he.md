@@ -16,15 +16,17 @@
 - ‏`index.html` ‏- כניסה
 - ‏`html/register.html` ‏- הרשמה
 - ‏`html/apps.html` ‏- רשימת המשחקים ונתוני המשתמש
-- ‏`html/game-motion.html` ‏- משחק תנועה
-- ‏`html/game-logic.html` ‏- משחק לוגיקה
-- ‏`html/account.html` ‏- פרטי משתמש: עריכה או מחיקה
+- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה)
+- ‏`html/slide-puzzle.html` ‏- פאזל הזזה (משחק לוגיקה)
+- ‏`html/account.html` ‏- פרטי משתמש: שם, מייל וסיסמה
 
 ## נתונים
-- ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי שם משתמש.
-  לכל משתמש: fullName, username, email, password, failedLogins, blockedUntil,
-  loginCount, lastLogin, bestMotion, bestLogic, playsMotion, playsLogic.
-- ‏**עוגייה** ‏- `currentUser`: שם המשתמש המחובר, עם זמן תפוגה.
+- ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי `id` קבוע.
+  לכל משתמש: id, username, fullName, email, password, failedLogins, blockedUntil,
+  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }.
+  המפתח `nextUserId`: ה-id של המשתמש החדש הבא.
+  כל הגישה לנתונים עוברת דרך פונקציות העזר ב-`js/common/storage.js`.
+- ‏**עוגייה** ‏- `currentUserId`: ה-id של המשתמש המחובר, לשעה.
 
 ## מבנה
 - ‏`css/` ‏- `main.css` (משותף) וקובץ לכל עמוד
@@ -36,6 +38,7 @@
 בלי ספריות ‏- HTML, CSS ו-JavaScript בלבד.
 
 ## בעיות ידועות ופתרונות מתאימים
+כולן תוקנו (22.12.2026), בעקבות ההגנה על הפרויקט.
 - ‏**כפתור "אחורה" אחרי יציאה** ‏- הדפדפן יכול להציג עמוד מוגן מהזיכרון שלו.
   פתרון: יציאה עם `location.replace`, ובדיקת חיבור חוזרת באירוע `pageshow`.
 - ‏**סדר הגישה לאחסון** ‏- חלק מהעמודים קוראים משתמשים לפני בדיקות מקומיות פשוטות.

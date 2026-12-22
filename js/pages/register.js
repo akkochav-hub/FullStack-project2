@@ -1,8 +1,9 @@
 // Registration page - check the form and save a new user
 
-let form = document.getElementById("registerForm");
+let registerForm = document.getElementById("registerForm");
+let registerMessage = document.getElementById("message");
 
-form.addEventListener("submit", function (event) {
+registerForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   let fullName = document.getElementById("fullName").value;
@@ -11,66 +12,44 @@ form.addEventListener("submit", function (event) {
   let password = document.getElementById("password").value;
   let confirmPassword = document.getElementById("confirmPassword").value;
 
-  let message = document.getElementById("message");
-
-  if (!/^[a-zA-Z][a-zA-Z0-9]{2,}$/.test(username)) {
-    message.textContent = "שם משתמש: לפחות 3 תווים, אותיות באנגלית וספרות, ומתחיל באות";
-    message.className = "message-error";
+  // Local checks first - they need no storage
+  if (!isValidUsername(username)) {
+    showError("שם משתמש: לפחות 3 תווים, אותיות באנגלית וספרות, ומתחיל באות");
     return;
   }
-
-  if (userExists(username)) {
-    message.textContent = "שם המשתמש כבר תפוס";
-    message.className = "message-error";
+  if (!isLongEnoughPassword(password)) {
+    showError("הסיסמה צריכה להיות לפחות " + MIN_PASSWORD_LENGTH + " תווים");
     return;
   }
-
-  if (password.length < 6) {
-    message.textContent = "הסיסמה צריכה להיות לפחות 6 תווים";
-    message.className = "message-error";
-    return;
-  }
-
   if (password !== confirmPassword) {
-    message.textContent = "הסיסמאות לא תואמות";
-    message.className = "message-error";
+    showError("הסיסמאות לא תואמות");
     return;
   }
 
-  let user = {
-    fullName: fullName,
-    username: username,
-    email: email,
-    password: password,
-    failedLogins: 0,
-    blockedUntil: 0,
-    loginCount: 0,
-    lastLogin: "",
-    bestMotion: 0,
-    bestLogic: 0,
-    playsMotion: 0,
-    playsLogic: 0
-  };
-  saveUser(user);
+  // Storage check last
+  if (findUserByUsername(username) !== null) {
+    showError("שם המשתמש כבר תפוס");
+    return;
+  }
 
-  message.textContent = "נרשמת בהצלחה! מעביר לכניסה...";
-  message.className = "message-success";
+  createUser(fullName, username, email, password);
 
+  registerMessage.textContent = "נרשמת בהצלחה! מעביר לכניסה...";
+  registerMessage.className = "message-success";
   setTimeout(function () {
     window.location.href = "../index.html";
-  }, 2718);
+  }, 2000);
 });
 
+function showError(text) {
+  registerMessage.textContent = text;
+  registerMessage.className = "message-error";
+}
+
 // Show or hide both passwords
-let showPassword = document.getElementById("showPassword");
-showPassword.addEventListener("change", function () {
-  let passwordInput = document.getElementById("password");
-  let confirmInput = document.getElementById("confirmPassword");
-  if (showPassword.checked) {
-    passwordInput.type = "text";
-    confirmInput.type = "text";
-  } else {
-    passwordInput.type = "password";
-    confirmInput.type = "password";
-  }
+let showPasswordSwitch = document.getElementById("showPassword");
+showPasswordSwitch.addEventListener("change", function () {
+  let type = showPasswordSwitch.checked ? "text" : "password";
+  document.getElementById("password").type = type;
+  document.getElementById("confirmPassword").type = type;
 });

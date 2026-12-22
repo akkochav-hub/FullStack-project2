@@ -1,56 +1,58 @@
 // Login page - check user and password, block after failed tries
 
-let form = document.getElementById("loginForm");
+// Already logged in - go straight to the games
+if (getLoggedInUser() !== null) {
+  window.location.replace("html/apps.html");
+}
 
-form.addEventListener("submit", function (event) {
+const WRONG_LOGIN_MESSAGE = "שם משתמש או סיסמה שגויים";
+
+let loginForm = document.getElementById("loginForm");
+let loginMessage = document.getElementById("message");
+
+loginForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   let username = document.getElementById("username").value;
   let password = document.getElementById("password").value;
-  let message = document.getElementById("message");
 
-  let user = getUser(username);
-  if (user === null) {
-    message.textContent = "שם משתמש או סיסמה שגויים";
-    message.className = "message-error";
+  // Local check first: an invalid username can't exist, no need to search
+  if (!isValidUsername(username)) {
+    showError(WRONG_LOGIN_MESSAGE);
     return;
   }
 
-  if (user.blockedUntil > Date.now()) {
-    let minutesLeft = Math.ceil((user.blockedUntil - Date.now()) / 60000);
-    message.textContent = "המשתמש חסום. נסה שוב בעוד " + minutesLeft + " דקות";
-    message.className = "message-error";
+  let user = findUserByUsername(username);
+  if (user === null) {
+    showError(WRONG_LOGIN_MESSAGE);    // same text: don't reveal which usernames exist
+    return;
+  }
+
+  let minutesLeft = blockedMinutesLeft(user);
+  if (minutesLeft > 0) {
+    showError("המשתמש חסום. נסה שוב בעוד " + minutesLeft + " דקות");
     return;
   }
 
   if (user.password !== password) {
-    user.failedLogins++;
-    if (user.failedLogins >= 3) {
-      user.blockedUntil = Date.now() + 5 * 60000;
-      user.failedLogins = 0;
-    }
-    saveUser(user);
-    message.textContent = "שם משתמש או סיסמה שגויים";
-    message.className = "message-error";
+    recordFailedLogin(user.id);
+    showError(WRONG_LOGIN_MESSAGE);
     return;
   }
 
-  user.failedLogins = 0;
-  user.loginCount++;
-  user.lastLogin = new Date().toLocaleString("he-IL");
-  saveUser(user);
-
-  setLoginCookie(user.username);
+  recordLogin(user.id);
+  setLoginCookie(user.id);
   window.location.href = "html/apps.html";
 });
 
+function showError(text) {
+  loginMessage.textContent = text;
+  loginMessage.className = "message-error";
+}
+
 // Show or hide the password
-let showPassword = document.getElementById("showPassword");
-showPassword.addEventListener("change", function () {
+let showPasswordSwitch = document.getElementById("showPassword");
+showPasswordSwitch.addEventListener("change", function () {
   let passwordInput = document.getElementById("password");
-  if (showPassword.checked) {
-    passwordInput.type = "text";
-  } else {
-    passwordInput.type = "password";
-  }
+  passwordInput.type = showPasswordSwitch.checked ? "text" : "password";
 });
