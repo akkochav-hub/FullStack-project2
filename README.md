@@ -8,7 +8,8 @@ A games website - Full-Stack Web Development, project 2 (JavaScript + DOM).
 - Ishay Shlomo Tiram
 
 ## How to run
-Open `index.html` with Live Server in VS Code.
+Open `index.html` with Live Server in VS Code, or double-click it (Chrome / Edge, no server needed).
+Each way keeps its own users and scores.
 
 ## Pages
 - `index.html` - login
@@ -26,6 +27,7 @@ Open `index.html` with Live Server in VS Code.
   Key `nextUserId`: the id for the next new user.
   All access goes through the helper functions in `js/common/storage.js`.
 - **cookie** - `currentUserId`: the logged-in user's id, for one hour.
+  Opened directly from a file: key `currentUserSession` in localStorage instead (id and end time).
 
 ## Structure
 - `css/` - `main.css` (shared) + one file per page

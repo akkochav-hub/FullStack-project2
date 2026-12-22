@@ -1,7 +1,7 @@
 // Build the shared header and footer on every page
 
 // "../" for pages inside html/, "" for index.html
-const PATH_PREFIX = window.location.pathname.includes("html/") ? "../" : "";
+const PATH_PREFIX = /\/html\/[^/]+$/i.test(window.location.pathname) ? "../" : "";
 
 buildHeader();
 buildFooter();
