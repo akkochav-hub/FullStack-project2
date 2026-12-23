@@ -8,7 +8,7 @@
 //   id (permanent), username (unique, can change), fullName, email, password,
 //   failedLogins, blockedUntil, loginCount, lastLogin,
 //   games: { <gameKey>: { best, plays }, ... } - built from playable games in games-list.js,
-//   settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - only after the user saves game settings
+//   settings: { catchStars: { level, good, bad, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - only after the user saves game settings
 
 const MIN_PASSWORD_LENGTH = 6;
 const MAX_FAILED_LOGINS = 3;

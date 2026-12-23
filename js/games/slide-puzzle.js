@@ -478,7 +478,7 @@ function applySettings() {
 
   instructionsText.textContent = "";
   instructionsText.append(
-    "הרכב מחדש את " + picture.description + ". לחץ על חלק שצמוד למשבצת הריקה, או השתמש בחצים.",
+    "הרכב מחדש את " + picture.description + ". לחץ על חלק שצמוד למשבצת הריקה" + (IS_TOUCH ? "." : ", או השתמש בחצים."),
     document.createElement("br"),
     "רמז מציג את התמונה המלאה ל-" + HINT_SECONDS + " שניות ועולה " + HINT_PENALTY + " נקודות."
   );

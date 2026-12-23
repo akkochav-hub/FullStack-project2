@@ -3,6 +3,8 @@
 # starPlay
 אתר משחקים ‏- פיתוח Full-Stack, פרויקט ב (JavaScript ו-DOM).
 
+**לכניסה לאתר: [starPlay](https://akkochav-hub.github.io/FullStack-project2/)**
+
 [English](README.md) | [הערות ורעיונות לפיתוח](IDEAS.he.md)
 
 ## מחברים
@@ -11,13 +13,22 @@
 
 ## הרצה
 לפתוח את `index.html` עם Live Server ב-VS Code, או בלחיצה כפולה על הקובץ (בכרום או באדג', בלי שרת).
-לכל דרך יש משתמשים ושיאים נפרדים.
+אפשר גם לשחק באינטרנט, בקישור שלמעלה, גם בטלפון. לכל דרך יש משתמשים ושיאים נפרדים.
+
+## האתר באינטרנט (GitHub Pages)
+האתר מתפרסם מהענף `main`: כל push מעדכן אותו תוך כמה דקות.
+פתיחה וסגירה עושה בעל המאגר, ב[עמוד ההגדרות של האתר](https://github.com/akkochav-hub/FullStack-project2/settings/pages):
+- ‏**סגירה:** ליד "Your site is live at" לוחצים על שלוש הנקודות, ובוחרים **Unpublish site**.
+- ‏**פתיחה:** תחת **Branch** בוחרים `main` ו-`/ (root)`, ולוחצים **Save**.
+  אם האתר נסגר בעבר, הוא חוזר אחרי ה-push הבא.
+
+סגירת האתר לא משנה את המאגר. המשתמשים והשיאים של כל מבקר נשארים בדפדפן שלו.
 
 ## עמודים
 - ‏`index.html` ‏- כניסה (כולל כניסה כאורח)
 - ‏`html/register.html` ‏- הרשמה
 - ‏`html/apps.html` ‏- רשימת המשחקים ונתוני המשתמש
-- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה, פריטים וצבע רקע)
+- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה, פריטים, צבע רקע, ובמסך מגע גם שליטה בסל)
 - ‏`html/slide-puzzle.html` ‏- פאזל הזזה (משחק לוגיקה, עם חלון הגדרות: רמה, תמונה ומספרים)
 - ‏`html/minesweeper.html` ‏- שולה מוקשים (משחק לוגיקה, עם חלון הגדרות: רמה, מוקש, דגל וצבע לוח)
 - ‏`html/account.html` ‏- פרטי משתמש: שם משתמש, שם מלא, מייל וסיסמה
@@ -26,7 +37,7 @@
 - ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי `id` קבוע.
   לכל משתמש: id, username, fullName, email, password, failedLogins, blockedUntil,
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
-  settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - נשמר מחלון ההגדרות של כל משחק.
+  settings: { catchStars: { level, good, bad, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - נשמר מחלון ההגדרות של כל משחק.
   ה-`id` לא מוצג למשתמשים. הוא לא משתנה ולא ניתן שוב למישהו אחר, כך שכל משתמש
   מזוהה לתמיד, גם אחרי שינוי שם המשתמש.
   המפתח `nextUserId`: ה-id של המשתמש החדש הבא.

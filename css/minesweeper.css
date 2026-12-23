@@ -59,6 +59,14 @@ h2, #message, #instructions {
   margin-top: 12px;
 }
 
+/* On a narrow screen the hard board is larger than the screen and scrolls here */
+#boardScroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  border-radius: 10px;
+}
+
 /* Grid of cells - minmax(0, 1fr) locks every row and column to equal square size */
 #board {
   display: grid;
@@ -67,12 +75,14 @@ h2, #message, #instructions {
   direction: ltr;
   width: 100%;
   height: 100%;
+  min-width: calc(var(--board-size) * var(--min-cell));
+  min-height: calc(var(--board-size) * var(--min-cell));
   gap: 3px;
   padding: 6px;
   background-color: var(--board-frame);
   border-radius: 10px;
   user-select: none;
-  --cell-font-size: calc(min(var(--board-max-width), 90vw) / var(--board-size) * 0.48);
+  --cell-font-size: calc(max(min(var(--board-max-width), 90vw) / var(--board-size), var(--min-cell)) * 0.48);
 }
 
 /* One cell button (closed by default; colors come from selected board background) */

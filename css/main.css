@@ -328,3 +328,59 @@ button:disabled {
 button.secondary {
   background-color: #ddd;
 }
+
+/* ---------- phones and narrow screens ---------- */
+@media (max-width: 700px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  header img {
+    height: 38px;
+  }
+
+  /* The greeting gets its own line, above the buttons */
+  .user-box {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .user-box span {
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .user-box a,
+  .user-box button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 12px;
+  }
+}
+
+/* Small boards can't hold the settings window, so it covers the whole screen */
+@media (max-width: 700px), (pointer: coarse) {
+  #settingsOverlay {
+    position: fixed;
+    z-index: 100;
+    border-radius: 0;
+  }
+
+  #settingsPanel {
+    max-height: 96%;
+    overscroll-behavior: contain;
+  }
+}

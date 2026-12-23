@@ -1,6 +1,8 @@
 # starPlay
 A games website - Full-Stack Web Development, project 2 (JavaScript + DOM).
 
+**Play online: [akkochav-hub.github.io/FullStack-project2](https://akkochav-hub.github.io/FullStack-project2/)**
+
 [עברית](README.he.md) | [Notes and ideas (Hebrew)](IDEAS.he.md)
 
 ## Authors
@@ -9,13 +11,22 @@ A games website - Full-Stack Web Development, project 2 (JavaScript + DOM).
 
 ## How to run
 Open `index.html` with Live Server in VS Code, or double-click it (Chrome / Edge, no server needed).
-Each way keeps its own users and scores.
+Or play online, with the link above, also on a phone. Each way keeps its own users and scores.
+
+## The online site (GitHub Pages)
+The site is published from the `main` branch: every push updates it within a few minutes.
+Opening and closing it is done by the repository owner, in [Settings > Pages](https://github.com/akkochav-hub/FullStack-project2/settings/pages):
+- **Close:** next to "Your site is live at", click the three dots and choose **Unpublish site**.
+- **Open:** under **Branch** choose `main` and `/ (root)`, and click **Save**.
+  If the site was closed before, it comes back after the next push.
+
+Closing the site does not change the repository. Each visitor's users and scores stay in their own browser.
 
 ## Pages
 - `index.html` - login (and guest mode)
 - `html/register.html` - registration
 - `html/apps.html` - games list and user stats
-- `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level, objects and board background)
+- `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level, objects, board background, and basket control on touch screens)
 - `html/slide-puzzle.html` - Slide Puzzle (logic game, with a settings window: level, picture and numbers)
 - `html/minesweeper.html` - Minesweeper (logic game, with a settings window: level, mine, flag and board color)
 - `html/account.html` - account details: username, name, email and password
@@ -24,7 +35,7 @@ Each way keeps its own users and scores.
 - **localStorage** - key `users`: an object of all users, by a permanent `id`.
   Each user: id, username, fullName, email, password, failedLogins, blockedUntil,
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
-  settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - saved from each game's settings window.
+  settings: { catchStars: { level, good, bad, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - saved from each game's settings window.
   The `id` is not shown to users. It never changes and is never reused, so each user is
   identified forever, even after changing the username.
   Key `nextUserId`: the id for the next new user.

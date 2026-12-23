@@ -20,6 +20,8 @@ const OBJECT_SIZE = 30;
 const BASKET_STEP = 20;          // pixels per arrow key press
 const FRAME_MS = 30;             // the game moves every 30 ms
 const START_LIVES = 3;
+const ARROW_HOLD_MS = 300;       // hold an arrow button this long to keep moving
+const ARROW_REPEAT_MS = 33;      // then one step every 33 ms, like a keyboard
 
 // ---------- options for the settings window ----------
 const LEVELS = {
@@ -47,10 +49,18 @@ const BACKGROUNDS = {
   purple: { name: "סגול כהה", swatch: "#4B2666", css: "linear-gradient(180deg, #2A1947, #522B6B)" }
 };
 
+// How to move the basket on a touch screen (the keyboard always works)
+const CONTROLS = {
+  both:   { name: "גם וגם",       arrows: true,  drag: true },
+  arrows: { name: "כפתורי חצים",  arrows: true,  drag: false },
+  drag:   { name: "גרירה באצבע", arrows: false, drag: true }
+};
+
 // The game as it was first built. A user's saved choices replace these.
-const DEFAULT_SETTINGS = { level: "easy", good: "star", bad: "meteor", background: "night" };
+const DEFAULT_SETTINGS = { level: "easy", good: "star", bad: "meteor", background: "night", control: "both" };
 
 // ---------- page elements ----------
+let gameFrame = document.getElementById("gameFrame");
 let gameArea = document.getElementById("gameArea");
 let basketElement = document.getElementById("basket");
 let scoreText = document.getElementById("score");
@@ -64,6 +74,7 @@ let settingsButton = document.getElementById("settingsBtn");
 let settingsOverlay = document.getElementById("settingsOverlay");
 let levelNameText = document.getElementById("levelName");
 let instructionsText = document.getElementById("instructions");
+let touchArrows = document.getElementById("touchArrows");
 
 // ---------- game state ----------
 let settings = loadSettings();
@@ -77,8 +88,12 @@ let isRunning = false;
 let isPaused = false;
 let frameTimer = null;
 let newObjectTimer = null;
+let boardScale = 1;              // 1 = full size, less on a narrow screen
+let dragX = null;                // last place of the dragging finger
+let arrowTimer = null;           // active while an arrow button is held
 
 setPageSizes();
+fitToScreen();
 buildSettingsChoices();
 applySettings();
 if (currentUser !== null) {
@@ -102,6 +117,32 @@ document.addEventListener("keydown", function (event) {
   event.preventDefault();
   drawGame();
 });
+
+// Drag anywhere on the game area: the basket moves as much as the finger does
+gameArea.addEventListener("pointerdown", function (event) {
+  if (event.pointerType === "mouse" || !canMove() || !CONTROLS[settings.control].drag) {
+    return;
+  }
+  dragX = event.clientX;
+  gameArea.setPointerCapture(event.pointerId);
+});
+
+gameArea.addEventListener("pointermove", function (event) {
+  if (dragX === null || !canMove()) {
+    return;
+  }
+  moveBasket((event.clientX - dragX) / boardScale);
+  dragX = event.clientX;
+  drawGame();
+});
+
+gameArea.addEventListener("pointerup", stopDrag);
+gameArea.addEventListener("pointercancel", stopDrag);
+
+addArrowButton("leftArrowBtn", -BASKET_STEP);
+addArrowButton("rightArrowBtn", BASKET_STEP);
+
+window.addEventListener("resize", fitToScreen);
 
 startButton.addEventListener("click", startGame);
 
@@ -141,11 +182,59 @@ function startGame() {
   messageText.textContent = "";
   startTimers();
   drawGame();
+  if (IS_TOUCH) {
+    gameFrame.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+// True while the basket may move
+function canMove() {
+  return isRunning && !isPaused;
 }
 
 function moveBasket(step) {
   let maxX = AREA_WIDTH - BASKET_WIDTH;
   basketX = Math.min(Math.max(basketX + step, 0), maxX);
+}
+
+function stopDrag() {
+  dragX = null;
+}
+
+// A short press moves one step; holding the button keeps moving
+function addArrowButton(buttonId, step) {
+  let button = document.getElementById(buttonId);
+
+  function moveStep() {
+    if (canMove()) {
+      moveBasket(step);
+      drawGame();
+    }
+  }
+
+  function repeat() {
+    moveStep();
+    arrowTimer = setTimeout(repeat, ARROW_REPEAT_MS);
+  }
+
+  button.addEventListener("pointerdown", function (event) {
+    event.preventDefault();
+    stopArrow();
+    moveStep();
+    arrowTimer = setTimeout(repeat, ARROW_HOLD_MS);
+  });
+  button.addEventListener("pointerup", stopArrow);
+  button.addEventListener("pointercancel", stopArrow);
+  button.addEventListener("pointerleave", stopArrow);
+  // A long press must not open the browser menu
+  button.addEventListener("contextmenu", function (event) {
+    event.preventDefault();
+  });
+}
+
+function stopArrow() {
+  clearTimeout(arrowTimer);
+  arrowTimer = null;
 }
 
 // A new star or meteor at a random place at the top
@@ -258,6 +347,7 @@ function drawGame() {
   pauseButton.disabled = !isRunning;
   stopButton.disabled = !isRunning;
   pauseButton.textContent = isPaused ? "המשך" : "השהה";
+  gameArea.classList.toggle("drag-on", canMove() && CONTROLS[settings.control].drag);
 }
 
 function createObjectElement(type) {
@@ -287,6 +377,19 @@ function setPageSizes() {
   basketElement.style.bottom = BASKET_BOTTOM_GAP + "px";
 }
 
+// Draw the whole area smaller when the screen is too small for it, never larger.
+// Only the drawing changes: the game itself always runs on 600x450.
+function fitToScreen() {
+  gameFrame.style.width = "100%";
+  boardScale = Math.min(1, gameFrame.clientWidth / AREA_WIDTH);
+  if (IS_TOUCH) {
+    boardScale = Math.min(boardScale, window.innerHeight * 0.95 / AREA_HEIGHT);
+  }
+  gameFrame.style.width = AREA_WIDTH * boardScale + "px";
+  gameFrame.style.height = AREA_HEIGHT * boardScale + "px";
+  gameArea.style.transform = boardScale === 1 ? "" : "scale(" + boardScale + ")";
+}
+
 // ---------- settings ----------
 
 // The user's saved choices, filled up with the defaults
@@ -308,6 +411,9 @@ function loadSettings() {
   if (!BACKGROUNDS[merged.background]) {
     merged.background = DEFAULT_SETTINGS.background;
   }
+  if (!CONTROLS[merged.control]) {
+    merged.control = DEFAULT_SETTINGS.control;
+  }
   return merged;
 }
 
@@ -316,8 +422,23 @@ function applySettings() {
   level = LEVELS[settings.level];
   gameArea.style.background = BACKGROUNDS[settings.background].css;
   levelNameText.textContent = level.name;
-  instructionsText.textContent = "חצים ימינה ושמאלה להזזת הסל. תפוס " +
+  touchArrows.classList.toggle("hidden", !IS_TOUCH || !CONTROLS[settings.control].arrows);
+  instructionsText.textContent = moveInstructions() + " תפוס " +
     GOOD_OBJECTS[settings.good].emoji + " והתחמק מ-" + BAD_OBJECTS[settings.bad].emoji;
+}
+
+function moveInstructions() {
+  if (!IS_TOUCH) {
+    return "חצים ימינה ושמאלה להזזת הסל.";
+  }
+  let control = CONTROLS[settings.control];
+  if (control.arrows && control.drag) {
+    return "הזז את הסל בכפתורי החצים, או גרור את האצבע על הלוח.";
+  }
+  if (control.arrows) {
+    return "הזז את הסל בכפתורי החצים.";
+  }
+  return "גרור את האצבע על הלוח כדי להזיז את הסל.";
 }
 
 // One button for every option - the lists above are the only source
@@ -342,6 +463,12 @@ function buildSettingsChoices() {
   }, function (key) {
     draftSettings.background = key;
   });
+  buildChoices("controlChoices", CONTROLS, function (option) {
+    return option.name;
+  }, function (key) {
+    draftSettings.control = key;
+  });
+  document.getElementById("controlSection").classList.toggle("hidden", !IS_TOUCH);
 }
 
 function openSettings() {
@@ -350,6 +477,7 @@ function openSettings() {
   markSelected(document.getElementById("goodChoices"), draftSettings.good);
   markSelected(document.getElementById("badChoices"), draftSettings.bad);
   markSelected(document.getElementById("backgroundChoices"), draftSettings.background);
+  markSelected(document.getElementById("controlChoices"), draftSettings.control);
   settingsOverlay.classList.remove("hidden");
 }
 

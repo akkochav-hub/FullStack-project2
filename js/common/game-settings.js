@@ -1,5 +1,8 @@
 // Shared helpers for game settings windows (used by catch-stars, slide-puzzle and minesweeper)
 
+// True on phones and tablets: the main way to point is a finger
+const IS_TOUCH = window.matchMedia("(pointer: coarse)").matches;
+
 // Build one button per option inside boxId; call onSelect(key) when clicked
 function buildChoices(boxId, options, labelOf, onSelect) {
   let box = document.getElementById(boxId);

@@ -6,6 +6,7 @@ h2, #message, #instructions {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 12px;
 }
@@ -14,10 +15,18 @@ h2, #message, #instructions {
   margin-top: 0;
 }
 
-/* Width and height come from catch-stars.js */
-#gameArea {
+/* Holds the game area at the size that fits the screen (set by catch-stars.js) */
+#gameFrame {
   position: relative;
   margin: 0 auto;
+}
+
+/* Width, height and scale come from catch-stars.js */
+#gameArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
   background-color: var(--dark-blue);
   border-radius: 10px;
   overflow: hidden;
@@ -53,4 +62,30 @@ h2, #message, #instructions {
 
 #settingsPanel .settings-buttons {
   margin-top: 12px;
+}
+
+/* While dragging the basket, the page must not scroll */
+#gameArea.drag-on {
+  touch-action: none;
+}
+
+/* Arrow buttons - left arrow on the left side, also in a right-to-left page */
+#touchArrows {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 12px;
+  direction: ltr;
+}
+
+#touchArrows button {
+  width: 110px;
+  height: 60px;
+  margin-top: 0;
+  padding: 0;
+  font-size: 26px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }

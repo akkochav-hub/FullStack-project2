@@ -13,6 +13,9 @@ const BOARD_WIDTHS = {
   hard: 620
 };
 
+// Smallest cell (pixels) that a finger can hit; a larger board scrolls
+const MIN_CELL = { easy: 0, medium: 0, hard: 30 };
+
 const MINES = {
   bomb:   { name: "מוקש",  emoji: "💣" },
   meteor: { name: "מטאור", emoji: "☄️" },
@@ -231,6 +234,7 @@ function setBoardLayout() {
   let maxWidth = BOARD_WIDTHS[game.levelKey] || BOARD_WIDTHS.easy;
   document.documentElement.style.setProperty("--board-max-width", maxWidth + "px");
   board.style.setProperty("--board-size", game.size);
+  board.style.setProperty("--min-cell", MIN_CELL[game.levelKey] + "px");
 }
 
 function buildBoardCells() {
@@ -349,7 +353,7 @@ function applySettings() {
 
   instructionsText.textContent = "";
   instructionsText.append(
-    "לחץ כדי לפתוח משבצת, קליק ימני (או מצב דגל) לסימון " + flagIcon + ".",
+    "לחץ כדי לפתוח משבצת, " + (IS_TOUCH ? "ובמצב דגל" : "קליק ימני (או מצב דגל)") + " לסימון " + flagIcon + ".",
     document.createElement("br"),
     "לחיצה על מספר שכל הדגלים סביבו מסומנים פותחת את שאר המשבצות סביבו."
   );

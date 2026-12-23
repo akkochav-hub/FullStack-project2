@@ -30,8 +30,11 @@
     </div>
 
     <!-- Sizes are set by catch-stars.js, from one set of constants -->
-    <div id="gameArea">
-      <div id="basket"></div>
+    <div id="gameFrame">
+      <!-- Always 600x450 inside; on a narrow screen the whole area is drawn smaller -->
+      <div id="gameArea">
+        <div id="basket"></div>
+      </div>
 
       <!-- Settings window - the choices are built by catch-stars.js -->
       <div id="settingsOverlay" class="hidden">
@@ -50,12 +53,24 @@
           <p class="settings-label">צבע רקע</p>
           <div id="backgroundChoices" class="choices"></div>
 
+          <!-- Shown only on touch screens -->
+          <div id="controlSection" class="hidden">
+            <p class="settings-label">שליטה בסל</p>
+            <div id="controlChoices" class="choices"></div>
+          </div>
+
           <div class="settings-buttons">
             <button id="saveSettingsBtn">שמור</button>
             <button id="cancelSettingsBtn" class="secondary">בטל</button>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Arrow buttons for touch screens -->
+    <div id="touchArrows" class="hidden">
+      <button id="leftArrowBtn" type="button" aria-label="שמאלה">◀&#xFE0E;</button>
+      <button id="rightArrowBtn" type="button" aria-label="ימינה">▶&#xFE0E;</button>
     </div>
 
     <p id="message"></p>
