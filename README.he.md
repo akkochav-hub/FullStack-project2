@@ -3,7 +3,7 @@
 # starPlay
 אתר משחקים ‏- פיתוח Full-Stack, פרויקט ב (JavaScript ו-DOM).
 
-[English](README.md)
+[English](README.md) | [הערות ורעיונות לפיתוח](IDEAS.he.md)
 
 ## מחברים
 - ‏עקיבא כוכב

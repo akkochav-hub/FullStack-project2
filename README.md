@@ -1,7 +1,7 @@
 # starPlay
 A games website - Full-Stack Web Development, project 2 (JavaScript + DOM).
 
-[עברית](README.he.md)
+[עברית](README.he.md) | [Notes and ideas (Hebrew)](IDEAS.he.md)
 
 ## Authors
 - Akiva Kochav
