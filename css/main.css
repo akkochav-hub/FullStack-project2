@@ -216,3 +216,91 @@ button:disabled {
 .message-success {
   color: var(--success-green);
 }
+
+/* Shared game settings window (used by catch-stars and slide-puzzle) */
+.hidden {
+  display: none !important;
+}
+
+#settingsOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+}
+
+#settingsPanel {
+  width: 90%;
+  max-width: 420px;
+  max-height: 92%;
+  overflow-y: auto;
+  background-color: var(--light-cream);
+  border: 2px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+#settingsPanel h3 {
+  margin: 0 0 8px;
+  color: var(--secondary-brown);
+}
+
+.settings-label {
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+.settings-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--secondary-brown);
+}
+
+.settings-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices button {
+  margin-top: 0;
+  padding: 6px 14px;
+  background-color: white;
+  border: 2px solid transparent;
+  font-size: 15px;
+}
+
+.choices button.selected {
+  border-color: var(--secondary-brown);
+  background-color: var(--accent-gold);
+}
+
+.settings-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.settings-buttons button {
+  margin-top: 0;
+}
+
+button.secondary {
+  background-color: #ddd;
+}

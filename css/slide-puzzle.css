@@ -1,26 +1,23 @@
-h2, p {
+h2, #message, #instructions {
   text-align: center;
 }
 
-#controls, #status, #tools {
+#controls, #status {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 12px;
 }
 
-#controls button, #tools button {
+#controls button {
   margin-top: 0;
 }
 
-#tools label {
-  cursor: pointer;
-}
-
-/* Progress bar - width set by slide-puzzle.js */
+/* Progress bar - max width comes from slide-puzzle.js */
 #progress {
-  max-width: 420px;
+  width: min(var(--board-max-width), 90vw);
   height: 22px;
   margin: 0 auto 14px;
   background-color: white;
@@ -42,13 +39,19 @@ h2, p {
   transition: width 0.3s;
 }
 
-/* Board - pieces are placed inside it with left/top */
+/* Outer wrapper - max width comes from slide-puzzle.js, stays responsive */
+#boardWrap {
+  position: relative;
+  width: min(var(--board-max-width), 90vw);
+  margin: 0 auto;
+}
+
+/* Board - pieces are placed inside it with left/top; image comes from --puzzle-image */
 #board {
   position: relative;
   direction: ltr;
-  width: min(420px, 90vw);
+  width: 100%;
   aspect-ratio: 1;
-  margin: 0 auto;
   background-color: var(--dark-blue);
   border: 8px solid var(--dark-blue);
   border-radius: 10px;
@@ -57,7 +60,7 @@ h2, p {
 /* One piece of the picture - left/top changes slide it */
 .tile {
   position: absolute;
-  background-image: url("../media/images/puzzle-sky.svg");
+  background-image: var(--puzzle-image);
   border: 3px solid var(--dark-blue);
   border-radius: 8px;
   cursor: pointer;
@@ -80,7 +83,7 @@ h2, p {
   pointer-events: none;
 }
 
-/* Number hint on a piece - shown with the "show numbers" box */
+/* Number hint on a piece - shown when "show numbers" is on */
 .tile-number {
   display: none;
   position: absolute;
@@ -103,8 +106,8 @@ h2, p {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../media/images/puzzle-sky.svg");
-  background-size: 100%;
+  background-image: var(--puzzle-image);
+  background-size: 100% 100%;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -114,7 +117,7 @@ h2, p {
   opacity: 1;
 }
 
-/* Illegal move */
+/* Illegal move - duration is defined only here; JS removes the class on animationend */
 .shake {
   animation: shake 0.3s;
 }

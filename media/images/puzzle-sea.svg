@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B84C6"/>
+      <stop offset="0.52" stop-color="#69BCE0"/>
+      <stop offset="0.82" stop-color="#FFD08A"/>
+      <stop offset="1" stop-color="#FF9B6A"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF5A8" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFD15C" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFD15C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lighthouseBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#FFF4A3" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#FFF4A3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="oceanSurface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1993C7"/>
+      <stop offset="1" stop-color="#0E6B9E"/>
+    </linearGradient>
+    <linearGradient id="deepWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#118AB2"/>
+      <stop offset="0.55" stop-color="#0A5C84"/>
+      <stop offset="1" stop-color="#073B5C"/>
+    </linearGradient>
+    <linearGradient id="sunRay" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#A8F0FF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#A8F0FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2CC8F"/>
+      <stop offset="1" stop-color="#C99652"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky background (y: 0..265) -->
+  <rect x="0" y="0" width="600" height="270" fill="url(#seaSky)"/>
+
+  <!-- Warm sunset bands across sky -->
+  <path d="M0 165 Q150 148 300 162 T600 155 L600 205 Q450 218 300 202 T0 210 Z" fill="#FFBA7A" opacity="0.42"/>
+  <path d="M0 210 Q180 198 340 212 T600 202 L600 265 L0 265 Z" fill="#FF9770" opacity="0.35"/>
+
+  <!-- Sun & rays (col 0, row 0) -->
+  <circle cx="62" cy="64" r="95" fill="url(#sunGlow)"/>
+  <g stroke="#FFE47A" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <line x1="62" y1="8" x2="62" y2="24"/>
+    <line x1="62" y1="104" x2="62" y2="120"/>
+    <line x1="6" y1="64" x2="22" y2="64"/>
+    <line x1="102" y1="64" x2="118" y2="64"/>
+    <line x1="22" y1="24" x2="34" y2="36"/>
+    <line x1="90" y1="92" x2="102" y2="104"/>
+    <line x1="102" y1="24" x2="90" y2="36"/>
+    <line x1="34" y1="92" x2="22" y2="104"/>
+  </g>
+  <circle cx="62" cy="64" r="34" fill="#FFF2A6"/>
+  <circle cx="62" cy="64" r="26" fill="#FFD15C"/>
+
+  <!-- Colorful clouds across upper sky -->
+  <g opacity="0.92">
+    <ellipse cx="295" cy="56" rx="46" ry="20" fill="#FFF3E0"/>
+    <ellipse cx="268" cy="64" rx="28" ry="15" fill="#FFE0B5"/>
+    <ellipse cx="326" cy="65" rx="30" ry="15" fill="#FFCAA0"/>
+    <ellipse cx="520" cy="48" rx="48" ry="18" fill="#FFE6CC"/>
+    <ellipse cx="555" cy="58" rx="36" ry="16" fill="#FFB899"/>
+    <ellipse cx="145" cy="130" rx="34" ry="13" fill="#FFF0D4" opacity="0.85"/>
+    <ellipse cx="340" cy="126" rx="38" ry="14" fill="#FFD3B0" opacity="0.8"/>
+  </g>
+
+  <!-- Hot air balloon (col 1, row 0) -->
+  <g>
+    <path d="M180 18 C206 18 220 42 214 68 C209 86 195 98 188 104 L172 104 C165 98 151 86 146 68 C140 42 154 18 180 18 Z" fill="#E63946"/>
+    <path d="M180 18 C194 20 202 44 198 68 C195 86 187 98 184 104 L176 104 C173 98 165 86 162 68 C158 44 166 20 180 18 Z" fill="#FFD166"/>
+    <path d="M180 18 C186 22 188 45 186 68 C185 86 182 98 181 104 L179 104 C178 98 175 86 174 68 C172 45 174 22 180 18 Z" fill="#2A9D8F"/>
+    <line x1="173" y1="104" x2="174" y2="115" stroke="#5C3A21" stroke-width="2"/>
+    <line x1="187" y1="104" x2="186" y2="115" stroke="#5C3A21" stroke-width="2"/>
+    <rect x="171" y="115" width="18" height="12" rx="2" fill="#8D5524"/>
+  </g>
+
+  <!-- Seagulls (col 2, row 0..1) -->
+  <g fill="none" stroke="#1D3557" stroke-width="3" stroke-linecap="round">
+    <path d="M258 92 Q268 82 276 92 Q284 82 294 92"/>
+    <path d="M312 104 Q320 96 327 104 Q334 96 342 104"/>
+    <path d="M362 56 Q369 49 375 56 Q381 49 388 56"/>
+  </g>
+
+  <!-- Distant islands on horizon (row 1) -->
+  <path d="M0 265 L0 212 Q35 170 78 205 Q108 185 142 238 L155 265 Z" fill="#2E7D79"/>
+  <path d="M18 265 Q52 195 95 232 L120 265 Z" fill="#43A08E"/>
+  <path d="M250 265 Q292 214 345 234 Q375 224 405 265 Z" fill="#3D8A82"/>
+
+  <!-- Lighthouse light beam (col 3..4, row 0..1) -->
+  <polygon points="444,98 600,40 600,138" fill="url(#lighthouseBeam)"/>
+  <polygon points="434,98 290,58 290,118" fill="url(#lighthouseBeam)" opacity="0.35"/>
+
+  <!-- Rocky cliff + palm tree (col 3..4, row 1..2) -->
+  <path d="M398 272 Q420 228 468 224 L530 215 Q572 204 600 220 L600 296 L390 296 Z" fill="#7D5A44"/>
+  <path d="M405 274 Q440 245 490 250 L555 235 L600 248 L600 295 L405 295 Z" fill="#5D4031"/>
+  <!-- Palm tree on right cliff (col 4, row 0..2) -->
+  <path d="M558 232 Q546 184 532 134" fill="none" stroke="#8B5A2B" stroke-width="11" stroke-linecap="round"/>
+  <path d="M558 232 Q546 184 532 134" fill="none" stroke="#B07A45" stroke-width="4" stroke-dasharray="6 8"/>
+  <g fill="#2D8A4E">
+    <path d="M532 134 Q492 114 470 142 Q502 138 532 134 Z"/>
+    <path d="M532 134 Q496 90 482 104 Q508 112 532 134 Z"/>
+    <path d="M532 134 Q545 86 575 94 Q552 112 532 134 Z"/>
+    <path d="M532 134 Q572 106 598 134 Q566 134 532 134 Z"/>
+    <path d="M532 134 Q566 144 584 172 Q554 156 532 134 Z"/>
+  </g>
+  <circle cx="530" cy="140" r="5" fill="#6D431E"/>
+  <circle cx="538" cy="142" r="5" fill="#5C3616"/>
+
+  <!-- Striped lighthouse (col 3, row 0..1) -->
+  <polygon points="424,232 456,232 450,118 430,118" fill="#FFFFFF"/>
+  <polygon points="426,204 454,204 453,182 427,182" fill="#E63946"/>
+  <polygon points="428,160 452,160 451,138 429,138" fill="#E63946"/>
+  <rect x="424" y="112" width="32" height="8" rx="2" fill="#1D3557"/>
+  <rect x="430" y="90" width="20" height="22" fill="#FFF3A1" stroke="#1D3557" stroke-width="2.5"/>
+  <polygon points="426,90 454,90 440,68" fill="#E63946"/>
+  <circle cx="440" cy="65" r="4" fill="#FFD166"/>
+  <rect x="436" y="212" width="8" height="20" rx="4" fill="#1D3557"/>
+  <rect x="437" y="166" width="6" height="10" rx="2" fill="#1D3557"/>
+
+  <!-- Beach umbrella on sandy cove (col 4, row 2) -->
+  <path d="M474 282 Q535 256 600 264 L600 302 L462 302 Z" fill="#F4D396"/>
+  <line x1="538" y1="274" x2="546" y2="232" stroke="#6B4226" stroke-width="3.5"/>
+  <path d="M512 240 Q546 210 578 244 Z" fill="#E63946"/>
+  <path d="M528 242 Q546 214 562 243 Z" fill="#FFFFFF"/>
+
+  <!-- Ocean surface (y: 256..345) -->
+  <rect x="0" y="262" width="600" height="86" fill="url(#oceanSurface)"/>
+
+  <!-- Sailboat 1 (col 1, row 1..2) -->
+  <g>
+    <line x1="186" y1="140" x2="186" y2="278" stroke="#5C3A21" stroke-width="4"/>
+    <polygon points="186,144 238,256 186,256" fill="#FFFFFF"/>
+    <polygon points="186,162 214,256 186,256" fill="#FFE8C2" opacity="0.5"/>
+    <polygon points="182,158 140,254 182,254" fill="#E63946"/>
+    <polygon points="186,138 208,144 186,150" fill="#FFD166"/>
+    <path d="M132 266 L242 266 L226 292 L146 292 Z" fill="#1D3557"/>
+    <rect x="142" y="272" width="90" height="5" fill="#F4A261"/>
+    <circle cx="164" cy="283" r="4" fill="#FFD166"/>
+    <circle cx="186" cy="283" r="4" fill="#FFD166"/>
+    <circle cx="208" cy="283" r="4" fill="#FFD166"/>
+  </g>
+
+  <!-- Sailboat 2 (col 2, row 1..2) -->
+  <g>
+    <line x1="316" y1="194" x2="316" y2="274" stroke="#5C3A21" stroke-width="3"/>
+    <polygon points="316,198 352,262 316,262" fill="#FFD166"/>
+    <polygon points="313,208 286,262 313,262" fill="#F4A261"/>
+    <path d="M282 268 L354 268 L344 284 L292 284 Z" fill="#8D3B46"/>
+  </g>
+
+  <!-- Leaping dolphin + splashes (col 0, row 2) -->
+  <g>
+    <path d="M24 304 C34 252 88 248 106 286 C94 274 68 272 52 296 C46 306 34 310 24 304 Z" fill="#48CAE4"/>
+    <path d="M36 300 C46 268 82 264 98 284 C84 278 62 280 48 300 Z" fill="#CAF0F8"/>
+    <polygon points="62,264 74,248 76,266" fill="#0096C7"/>
+    <path d="M24 304 L10 314 L20 316 L14 326 L30 310 Z" fill="#0096C7"/>
+    <circle cx="90" cy="274" r="2.6" fill="#0B1F3A"/>
+    <circle cx="104" cy="264" r="3" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="114" cy="276" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="42" cy="252" r="2.5" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+
+  <!-- Floating red buoy (col 2, row 2) -->
+  <g>
+    <ellipse cx="294" cy="316" rx="18" ry="8" fill="#E63946"/>
+    <rect x="289" y="294" width="10" height="20" fill="#FFFFFF"/>
+    <rect x="289" y="300" width="10" height="6" fill="#E63946"/>
+    <circle cx="294" cy="291" r="4.5" fill="#FFD166"/>
+  </g>
+
+  <!-- Foam waves & coastal rocks (row 2) -->
+  <path d="M0 300 Q35 286 70 300 T140 300 T210 300 T280 300 T350 300 T420 300 T490 300 T560 300 L600 296 L600 326 L0 326 Z" fill="#0096C7"/>
+  <path d="M0 302 Q35 290 70 302 T140 302 T210 302 T280 302 T350 302 T420 302 T490 302 T560 302 L600 299" fill="none" stroke="#E0FBFC" stroke-width="4" opacity="0.85"/>
+  <path d="M0 328 Q45 314 90 328 T180 328 T270 328 T360 328 T450 328 T540 328 L600 322 L600 352 L0 352 Z" fill="#118AB2"/>
+  <path d="M0 328 Q45 316 90 328 T180 328 T270 328 T360 328 T450 328 T540 328 L600 324" fill="none" stroke="#90E0EF" stroke-width="3.5" opacity="0.75"/>
+
+  <!-- Underwater cutaway (y: 340..600) -->
+  <rect x="0" y="344" width="600" height="256" fill="url(#deepWater)"/>
+
+  <!-- Underwater sunbeams -->
+  <polygon points="70,344 135,344 195,540 90,540" fill="url(#sunRay)"/>
+  <polygon points="240,344 315,344 365,540 250,540" fill="url(#sunRay)"/>
+  <polygon points="445,344 515,344 555,540 455,540" fill="url(#sunRay)"/>
+
+  <!-- Seafloor sand dunes (row 4) -->
+  <path d="M0 532 Q95 508 195 530 T390 524 T600 518 L600 600 L0 600 Z" fill="url(#sandGrad)"/>
+  <path d="M0 562 Q130 546 270 566 T600 554" fill="none" stroke="#B6803E" stroke-width="3" opacity="0.5"/>
+
+  <!-- Kelp & corals across bottom (rows 3..4) -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M28 545 Q12 490 32 440 Q46 400 26 362" stroke="#2D9C6F" stroke-width="10"/>
+    <path d="M52 550 Q70 500 48 455 Q34 422 56 385" stroke="#45B883" stroke-width="8"/>
+    <path d="M464 536 Q482 486 462 442 Q448 408 470 374" stroke="#2A9D8F" stroke-width="9"/>
+  </g>
+
+  <!-- Purple sea fan coral (col 2, row 3..4) -->
+  <g stroke="#B565D9" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M312 532 L312 454"/>
+    <path d="M312 504 Q286 488 278 462"/>
+    <path d="M312 492 Q338 478 348 452"/>
+    <path d="M312 474 Q296 456 296 436"/>
+    <path d="M312 468 Q328 454 330 434"/>
+  </g>
+
+  <!-- Pink branching coral (col 4, row 3..4) -->
+  <g stroke="#FF6B8B" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M558 525 Q555 470 568 424"/>
+    <path d="M560 482 Q532 464 522 436"/>
+    <path d="M564 466 Q586 450 590 420"/>
+    <path d="M542 462 Q540 436 550 416"/>
+  </g>
+
+  <!-- Clownfish (col 0, row 3) -->
+  <g>
+    <ellipse cx="86" cy="414" rx="28" ry="16" fill="#FF6B35"/>
+    <polygon points="56,414 38,400 38,428" fill="#FF6B35"/>
+    <path d="M78 399 Q84 414 78 429" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M98 401 Q103 414 98 427" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <circle cx="105" cy="410" r="3" fill="#0B1F3A"/>
+    <circle cx="106" cy="409" r="1" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Sea turtle (col 1, row 3) -->
+  <g transform="rotate(-14 192 418)">
+    <ellipse cx="164" cy="402" rx="16" ry="8" fill="#6AB04C" transform="rotate(-30 164 402)"/>
+    <ellipse cx="164" cy="434" rx="16" ry="8" fill="#6AB04C" transform="rotate(30 164 434)"/>
+    <ellipse cx="212" cy="400" rx="22" ry="9" fill="#6AB04C" transform="rotate(-35 212 400)"/>
+    <ellipse cx="212" cy="436" rx="22" ry="9" fill="#6AB04C" transform="rotate(35 212 436)"/>
+    <ellipse cx="236" cy="418" rx="15" ry="11" fill="#78C850"/>
+    <circle cx="242" cy="414" r="2.8" fill="#0B1F3A"/>
+    <ellipse cx="190" cy="418" rx="34" ry="24" fill="#3B6E3B"/>
+    <polygon points="178,406 202,406 210,418 202,430 178,430 170,418" fill="#5E9E4B" stroke="#294D29" stroke-width="2.5"/>
+  </g>
+
+  <!-- Tropical fish school (col 2, row 3) -->
+  <g>
+    <ellipse cx="292" cy="388" rx="20" ry="12" fill="#FFD166"/>
+    <polygon points="270,388 256,378 256,398" fill="#F4A261"/>
+    <line x1="292" y1="376" x2="292" y2="400" stroke="#1D3557" stroke-width="3.5"/>
+    <circle cx="304" cy="385" r="2.5" fill="#0B1F3A"/>
+
+    <ellipse cx="336" cy="418" rx="17" ry="11" fill="#FF4D8D"/>
+    <polygon points="354,418 366,410 366,426" fill="#FF85B3"/>
+    <circle cx="326" cy="415" r="2.2" fill="#0B1F3A"/>
+  </g>
+
+  <!-- Friendly orange-red octopus (col 3, row 3) -->
+  <g>
+    <circle cx="422" cy="408" r="26" fill="#E76F51"/>
+    <ellipse cx="422" cy="422" rx="20" ry="14" fill="#E76F51"/>
+    <g fill="none" stroke="#E76F51" stroke-width="8" stroke-linecap="round">
+      <path d="M402 428 Q382 440 376 460 Q374 472 386 470"/>
+      <path d="M412 432 Q402 454 398 474 Q398 484 408 480"/>
+      <path d="M424 434 Q426 458 430 478 Q434 486 442 478"/>
+      <path d="M438 428 Q456 442 464 462 Q466 472 454 470"/>
+    </g>
+    <circle cx="412" cy="408" r="5" fill="#FFFFFF"/>
+    <circle cx="432" cy="408" r="5" fill="#FFFFFF"/>
+    <circle cx="413" cy="409" r="2.5" fill="#1D3557"/>
+    <circle cx="433" cy="409" r="2.5" fill="#1D3557"/>
+    <path d="M416 420 Q422 426 428 420" fill="none" stroke="#7A281A" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Blue tang fish (col 4, row 3) -->
+  <g>
+    <ellipse cx="520" cy="390" rx="22" ry="14" fill="#2196F3"/>
+    <polygon points="544,390 558,380 558,400" fill="#FFD166"/>
+    <path d="M510 384 Q524 390 510 398" fill="none" stroke="#0B1F3A" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="506" cy="386" r="2.5" fill="#FFFFFF"/>
+    <circle cx="505" cy="386" r="1.4" fill="#0B1F3A"/>
+  </g>
+
+  <!-- Rising bubbles -->
+  <g fill="#CAF0F8" opacity="0.72">
+    <circle cx="116" cy="386" r="5"/>
+    <circle cx="122" cy="368" r="3.5"/>
+    <circle cx="406" cy="372" r="5.5"/>
+    <circle cx="416" cy="356" r="3.5"/>
+    <circle cx="496" cy="428" r="4.5"/>
+    <circle cx="502" cy="410" r="3"/>
+    <circle cx="234" cy="472" r="4"/>
+  </g>
+
+  <!-- Row 4 seafloor landmarks -->
+  <!-- Col 0: Sea anemone & teal boulders -->
+  <ellipse cx="44" cy="566" rx="34" ry="18" fill="#4A7C7E"/>
+  <ellipse cx="92" cy="576" rx="24" ry="14" fill="#386266"/>
+  <g stroke="#E040FB" stroke-width="6" stroke-linecap="round">
+    <line x1="68" y1="548" x2="54" y2="516"/>
+    <line x1="74" y1="546" x2="72" y2="510"/>
+    <line x1="80" y1="546" x2="90" y2="514"/>
+    <line x1="86" y1="548" x2="104" y2="526"/>
+  </g>
+  <ellipse cx="77" cy="552" rx="18" ry="10" fill="#AB47BC"/>
+
+  <!-- Col 1: Open treasure chest with gold coins -->
+  <g>
+    <path d="M150 534 L218 534 L212 510 Q184 500 156 510 Z" fill="#6D431E" stroke="#3E2510" stroke-width="2.5"/>
+    <circle cx="168" cy="534" r="6" fill="#FFD166"/>
+    <circle cx="180" cy="530" r="7" fill="#FFE66D"/>
+    <circle cx="192" cy="533" r="6" fill="#FFD166"/>
+    <circle cx="204" cy="535" r="5" fill="#FF9F1C"/>
+    <polygon points="184,522 190,530 184,536 178,530" fill="#E63946"/>
+    <rect x="148" y="534" width="72" height="44" rx="4" fill="#8D5524" stroke="#3E2510" stroke-width="3"/>
+    <rect x="148" y="548" width="72" height="7" fill="#FFD166"/>
+    <rect x="178" y="544" width="12" height="15" rx="2" fill="#E9C46A" stroke="#3E2510" stroke-width="2"/>
+  </g>
+
+  <!-- Col 2: Bright orange starfish & spiral shell -->
+  <polygon points="282,534 290,554 312,556 294,568 300,590 282,576 264,590 270,568 252,556 274,554" fill="#FF7B54" stroke="#D94E28" stroke-width="2.5"/>
+  <circle cx="282" cy="564" r="3.5" fill="#FFD166"/>
+  <g>
+    <ellipse cx="344" cy="568" rx="18" ry="14" fill="#F8AD9D"/>
+    <path d="M332 568 Q344 556 356 568 Q344 580 336 570 Q342 564 348 568" fill="none" stroke="#B56576" stroke-width="3"/>
+  </g>
+
+  <!-- Col 3: Sunken anchor -->
+  <g stroke="#546E7A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="424" cy="516" r="9"/>
+    <line x1="424" y1="525" x2="424" y2="582"/>
+    <line x1="404" y1="540" x2="444" y2="540"/>
+    <path d="M394 564 Q404 588 424 584 Q444 588 454 564"/>
+  </g>
+
+  <!-- Col 4: Giant purple clam with glowing pearl -->
+  <g>
+    <path d="M500 554 Q536 516 574 548 L560 564 L512 564 Z" fill="#9B5DE5"/>
+    <circle cx="536" cy="554" r="11" fill="#FFFDF7"/>
+    <circle cx="533" cy="550" r="3.5" fill="#E0FBFC"/>
+    <path d="M498 558 Q536 592 576 558 L562 578 Q536 590 510 578 Z" fill="#7B2CBF"/>
+  </g>
+</svg>

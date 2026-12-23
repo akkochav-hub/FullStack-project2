@@ -293,35 +293,21 @@ function applySettings() {
 
 // One button for every option - the lists above are the only source
 function buildSettingsChoices() {
-  buildChoices("levelChoices", "level", LEVELS, function (option) {
+  buildChoices("levelChoices", LEVELS, function (option) {
     return option.name;
+  }, function (key) {
+    draftSettings.level = key;
   });
-  buildChoices("goodChoices", "good", GOOD_OBJECTS, function (option) {
+  buildChoices("goodChoices", GOOD_OBJECTS, function (option) {
     return option.emoji + " " + option.name;
+  }, function (key) {
+    draftSettings.good = key;
   });
-  buildChoices("badChoices", "bad", BAD_OBJECTS, function (option) {
+  buildChoices("badChoices", BAD_OBJECTS, function (option) {
     return option.emoji + " " + option.name;
+  }, function (key) {
+    draftSettings.bad = key;
   });
-}
-
-function buildChoices(boxId, settingKey, options, labelOf) {
-  let box = document.getElementById(boxId);
-  for (let key in options) {
-    let button = document.createElement("button");
-    button.textContent = labelOf(options[key]);
-    button.dataset.key = key;
-    button.addEventListener("click", function () {
-      draftSettings[settingKey] = key;
-      markSelected(box, key);
-    });
-    box.appendChild(button);
-  }
-}
-
-function markSelected(box, selectedKey) {
-  for (let button of box.children) {
-    button.classList.toggle("selected", button.dataset.key === selectedKey);
-  }
 }
 
 function openSettings() {

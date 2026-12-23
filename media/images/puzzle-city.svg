@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B132B"/>
+      <stop offset="0.5" stop-color="#1C2541"/>
+      <stop offset="0.88" stop-color="#3A2D5C"/>
+      <stop offset="1" stop-color="#6B3E6B"/>
+    </linearGradient>
+    <radialGradient id="fullMoonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF2B2" stop-opacity="0.72"/>
+      <stop offset="0.55" stop-color="#FFD166" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFD166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spotCyan" x1="0.5" y1="1" x2="0.2" y2="0">
+      <stop offset="0" stop-color="#48CAE4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#48CAE4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spotPink" x1="0.5" y1="1" x2="0.8" y2="0">
+      <stop offset="0" stop-color="#FF6B9D" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#FF6B9D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141E3E"/>
+      <stop offset="0.5" stop-color="#1A2C56"/>
+      <stop offset="1" stop-color="#0C142B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Night sky (y: 0..450) -->
+  <rect x="0" y="0" width="600" height="460" fill="url(#nightSky)"/>
+
+  <!-- Spotlight beams into sky -->
+  <polygon points="282,280 210,0 264,0" fill="url(#spotCyan)"/>
+  <polygon points="484,280 518,0 578,0" fill="url(#spotPink)"/>
+
+  <!-- Stars across upper sky -->
+  <g fill="#FFF8D6">
+    <circle cx="118" cy="24" r="2.2"/>
+    <circle cx="212" cy="18" r="1.8"/>
+    <circle cx="246" cy="48" r="2.4"/>
+    <circle cx="348" cy="28" r="2.2"/>
+    <circle cx="384" cy="46" r="1.8"/>
+    <circle cx="486" cy="24" r="2.4"/>
+    <circle cx="566" cy="38" r="2.2"/>
+    <circle cx="540" cy="78" r="1.8"/>
+    <circle cx="144" cy="96" r="1.8"/>
+    <circle cx="36" cy="122" r="2"/>
+  </g>
+
+  <!-- Glowing full moon with craters (col 0, row 0) -->
+  <circle cx="64" cy="62" r="78" fill="url(#fullMoonGlow)"/>
+  <circle cx="64" cy="62" r="36" fill="#FFF1B0"/>
+  <circle cx="52" cy="54" r="7" fill="#E9CE7A" opacity="0.65"/>
+  <circle cx="76" cy="70" r="9" fill="#E9CE7A" opacity="0.55"/>
+  <circle cx="72" cy="48" r="4.5" fill="#E9CE7A" opacity="0.6"/>
+  <ellipse cx="98" cy="94" rx="40" ry="11" fill="#2E355E" opacity="0.82"/>
+
+  <!-- Firework 1 (col 1, row 0) -->
+  <g stroke-linecap="round">
+    <g stroke="#FF5C8A" stroke-width="3">
+      <line x1="184" y1="62" x2="184" y2="26"/>
+      <line x1="184" y1="62" x2="184" y2="98"/>
+      <line x1="184" y1="62" x2="148" y2="62"/>
+      <line x1="184" y1="62" x2="220" y2="62"/>
+      <line x1="184" y1="62" x2="158" y2="36"/>
+      <line x1="184" y1="62" x2="210" y2="88"/>
+      <line x1="184" y1="62" x2="210" y2="36"/>
+      <line x1="184" y1="62" x2="158" y2="88"/>
+    </g>
+    <g stroke="#FFD166" stroke-width="2.5">
+      <line x1="184" y1="62" x2="169" y2="30"/>
+      <line x1="184" y1="62" x2="199" y2="94"/>
+      <line x1="184" y1="62" x2="216" y2="49"/>
+      <line x1="184" y1="62" x2="152" y2="75"/>
+    </g>
+    <circle cx="184" cy="62" r="5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Firework 2 (col 3, row 0) -->
+  <g stroke-linecap="round">
+    <g stroke="#4CC9F0" stroke-width="3">
+      <line x1="422" y1="66" x2="422" y2="34"/>
+      <line x1="422" y1="66" x2="422" y2="98"/>
+      <line x1="422" y1="66" x2="390" y2="66"/>
+      <line x1="422" y1="66" x2="454" y2="66"/>
+      <line x1="422" y1="66" x2="399" y2="43"/>
+      <line x1="422" y1="66" x2="445" y2="89"/>
+      <line x1="422" y1="66" x2="445" y2="43"/>
+      <line x1="422" y1="66" x2="399" y2="89"/>
+    </g>
+    <circle cx="422" cy="66" r="4.5" fill="#FFF3B0"/>
+  </g>
+
+  <!-- Giant illuminated Ferris wheel (col 4, row 0..2) -->
+  <g>
+    <circle cx="526" cy="212" r="82" fill="none" stroke="#FF6B9D" stroke-width="5"/>
+    <circle cx="526" cy="212" r="64" fill="none" stroke="#4CC9F0" stroke-width="2.5"/>
+    <g stroke="#C8B6FF" stroke-width="2" opacity="0.85">
+      <line x1="526" y1="130" x2="526" y2="294"/>
+      <line x1="444" y1="212" x2="608" y2="212"/>
+      <line x1="468" y1="154" x2="584" y2="270"/>
+      <line x1="584" y1="154" x2="468" y2="270"/>
+      <line x1="485" y1="141" x2="567" y2="283"/>
+      <line x1="567" y1="141" x2="485" y2="283"/>
+    </g>
+    <line x1="526" y1="212" x2="492" y2="396" stroke="#2B365C" stroke-width="7"/>
+    <line x1="526" y1="212" x2="560" y2="396" stroke="#2B365C" stroke-width="7"/>
+    <circle cx="526" cy="212" r="10" fill="#FFD166"/>
+    <!-- Lit colorful cabins -->
+    <rect x="519" y="122" width="14" height="12" rx="3" fill="#FFD166"/>
+    <rect x="576" y="146" width="14" height="12" rx="3" fill="#4CC9F0"/>
+    <rect x="519" y="290" width="14" height="12" rx="3" fill="#06D6A0"/>
+    <rect x="460" y="146" width="14" height="12" rx="3" fill="#FF9F1C"/>
+    <rect x="437" y="206" width="14" height="12" rx="3" fill="#FF5C8A"/>
+    <rect x="460" y="264" width="14" height="12" rx="3" fill="#FFD166"/>
+    <rect x="576" y="264" width="14" height="12" rx="3" fill="#FF5C8A"/>
+  </g>
+
+  <!-- Background silhouette skyline -->
+  <rect x="96" y="176" width="46" height="224" fill="#1F2B4D"/>
+  <rect x="342" y="142" width="54" height="258" fill="#1D2B52"/>
+  <rect x="448" y="220" width="48" height="180" fill="#1E3054"/>
+
+  <!-- Col 0: Teal stepped skyscraper + rooftop water tower (row 1..2) -->
+  <g>
+    <rect x="14" y="168" width="90" height="242" fill="#23486A"/>
+    <rect x="28" y="144" width="62" height="26" fill="#2D5A82"/>
+    <!-- Water tower on roof -->
+    <line x1="46" y1="144" x2="48" y2="128" stroke="#8FA8BF" stroke-width="2.5"/>
+    <line x1="68" y1="144" x2="66" y2="128" stroke="#8FA8BF" stroke-width="2.5"/>
+    <rect x="43" y="114" width="28" height="16" fill="#A5694F"/>
+    <polygon points="40,114 74,114 57,104" fill="#7D4933"/>
+    <!-- Lit windows -->
+    <g fill="#FFD166">
+      <rect x="26" y="180" width="12" height="16"/><rect x="48" y="180" width="12" height="16"/><rect x="70" y="180" width="12" height="16"/>
+      <rect x="26" y="208" width="12" height="16"/><rect x="70" y="208" width="12" height="16"/>
+      <rect x="48" y="236" width="12" height="16"/><rect x="70" y="236" width="12" height="16"/>
+      <rect x="26" y="264" width="12" height="16"/><rect x="48" y="264" width="12" height="16"/>
+      <rect x="26" y="292" width="12" height="16"/><rect x="70" y="292" width="12" height="16"/>
+      <rect x="48" y="320" width="12" height="16"/>
+    </g>
+    <g fill="#4CC9F0">
+      <rect x="48" y="208" width="12" height="16"/>
+      <rect x="26" y="236" width="12" height="16"/>
+      <rect x="70" y="264" width="12" height="16"/>
+      <rect x="48" y="292" width="12" height="16"/>
+    </g>
+  </g>
+
+  <!-- Col 1: Red-brick Clock Tower (row 1..2, NO numbers/text) -->
+  <g>
+    <rect x="132" y="156" width="84" height="254" fill="#8C3B4A"/>
+    <polygon points="126,156 222,156 174,104" fill="#592639"/>
+    <line x1="174" y1="104" x2="174" y2="86" stroke="#FFD166" stroke-width="3"/>
+    <circle cx="174" cy="84" r="4" fill="#FFD166"/>
+    <!-- Glowing clock face -->
+    <circle cx="174" cy="196" r="26" fill="#FFF3B0" stroke="#FFD166" stroke-width="4"/>
+    <line x1="174" y1="196" x2="174" y2="178" stroke="#1D3557" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="174" y1="196" x2="188" y2="202" stroke="#1D3557" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="174" cy="196" r="3" fill="#E63946"/>
+    <!-- Arched glowing windows -->
+    <rect x="148" y="242" width="18" height="28" rx="9" fill="#FFBE55"/>
+    <rect x="182" y="242" width="18" height="28" rx="9" fill="#FFBE55"/>
+    <rect x="148" y="286" width="18" height="28" rx="9" fill="#FF9F1C"/>
+    <rect x="182" y="286" width="18" height="28" rx="9" fill="#FFD166"/>
+    <!-- Geometric neon diamond sign -->
+    <polygon points="174,332 192,348 174,364 156,348" fill="#FF4D8D" stroke="#FFF3B0" stroke-width="2.5"/>
+  </g>
+
+  <!-- Col 2: Central tall Art-Deco skyscraper with spire (row 0..2) -->
+  <g>
+    <line x1="296" y1="22" x2="296" y2="74" stroke="#B8D4E8" stroke-width="3.5"/>
+    <circle cx="296" cy="20" r="5" fill="#FF4D6D"/>
+    <polygon points="274,116 318,116 296,68" fill="#415A77"/>
+    <rect x="262" y="116" width="68" height="44" fill="#324A6D"/>
+    <rect x="244" y="160" width="104" height="250" fill="#273B5E"/>
+    <!-- Glowing cyan trim stripes -->
+    <line x1="244" y1="162" x2="348" y2="162" stroke="#4CC9F0" stroke-width="4"/>
+    <line x1="262" y1="118" x2="330" y2="118" stroke="#FFD166" stroke-width="3.5"/>
+    <!-- Varied lit office windows -->
+    <g fill="#FFE680">
+      <rect x="274" y="128" width="12" height="18"/><rect x="306" y="128" width="12" height="18"/>
+      <rect x="256" y="176" width="18" height="14"/><rect x="286" y="176" width="20" height="14"/><rect x="318" y="176" width="18" height="14"/>
+      <rect x="256" y="204" width="18" height="14"/><rect x="318" y="204" width="18" height="14"/>
+      <rect x="286" y="232" width="20" height="14"/>
+      <rect x="256" y="260" width="18" height="14"/><rect x="286" y="260" width="20" height="14"/>
+      <rect x="318" y="288" width="18" height="14"/>
+      <rect x="256" y="316" width="18" height="14"/><rect x="286" y="316" width="20" height="14"/><rect x="318" y="316" width="18" height="14"/>
+    </g>
+    <g fill="#4CC9F0">
+      <rect x="286" y="204" width="20" height="14"/>
+      <rect x="256" y="232" width="18" height="14"/>
+      <rect x="318" y="260" width="18" height="14"/>
+      <rect x="256" y="288" width="18" height="14"/>
+    </g>
+    <g fill="#FF70A6">
+      <rect x="318" y="232" width="18" height="14"/>
+      <rect x="286" y="288" width="20" height="14"/>
+    </g>
+  </g>
+
+  <!-- Col 3: Domed purple-gold observatory tower + cozy waterfront townhouses (row 1..3) -->
+  <g>
+    <path d="M380 186 Q422 132 464 186 Z" fill="#5A4B8A"/>
+    <circle cx="422" cy="144" r="6" fill="#FFD166"/>
+    <rect x="378" y="186" width="88" height="122" fill="#463973"/>
+    <rect x="392" y="200" width="14" height="26" rx="7" fill="#FFD166"/>
+    <rect x="415" y="200" width="14" height="26" rx="7" fill="#06D6A0"/>
+    <rect x="438" y="200" width="14" height="26" rx="7" fill="#FFD166"/>
+    <rect x="392" y="242" width="14" height="26" rx="7" fill="#FF9F1C"/>
+    <rect x="415" y="242" width="14" height="26" rx="7" fill="#FFD166"/>
+    <rect x="438" y="242" width="14" height="26" rx="7" fill="#4CC9F0"/>
+    <!-- Townhouse with striped cafe awning (col 3, row 2..3) -->
+    <rect x="372" y="294" width="102" height="118" fill="#7A4458"/>
+    <polygon points="366,294 480,294 468,274 378,274" fill="#4E2A3A"/>
+    <rect x="384" y="308" width="22" height="22" fill="#FFE680"/>
+    <rect x="416" y="308" width="22" height="22" fill="#FFE680"/>
+    <rect x="446" y="308" width="18" height="22" fill="#4CC9F0"/>
+    <!-- Striped awning -->
+    <rect x="376" y="346" width="94" height="14" fill="#E63946"/>
+    <rect x="392" y="346" width="14" height="14" fill="#FFF8E7"/>
+    <rect x="422" y="346" width="14" height="14" fill="#FFF8E7"/>
+    <rect x="452" y="346" width="14" height="14" fill="#FFF8E7"/>
+    <rect x="386" y="366" width="32" height="36" fill="#FFCE67"/>
+    <rect x="432" y="366" width="26" height="36" fill="#FF9F1C"/>
+  </g>
+
+  <!-- Col 4: Waterfront turquoise tower + marina pier (row 2..3) -->
+  <g>
+    <rect x="518" y="278" width="76" height="134" fill="#1F5673"/>
+    <rect x="530" y="294" width="20" height="14" fill="#FFD166"/>
+    <rect x="560" y="294" width="20" height="14" fill="#4CC9F0"/>
+    <rect x="530" y="324" width="20" height="14" fill="#FF70A6"/>
+    <rect x="560" y="324" width="20" height="14" fill="#FFD166"/>
+    <rect x="530" y="354" width="20" height="14" fill="#06D6A0"/>
+    <rect x="560" y="354" width="20" height="14" fill="#FFD166"/>
+  </g>
+
+  <!-- Suspension Bridge across left-center (col 0..2, row 3) -->
+  <g>
+    <!-- Bridge towers -->
+    <rect x="66" y="318" width="16" height="132" fill="#D64550"/>
+    <rect x="278" y="318" width="16" height="132" fill="#D64550"/>
+    <rect x="62" y="344" width="24" height="8" fill="#FFD166"/>
+    <rect x="274" y="344" width="24" height="8" fill="#FFD166"/>
+    <!-- Suspension cables -->
+    <path d="M0 374 Q36 360 74 324 Q180 404 286 324 Q330 364 366 392" fill="none" stroke="#FFD166" stroke-width="4"/>
+    <g stroke="#FFE8A3" stroke-width="1.5" opacity="0.85">
+      <line x1="106" y1="348" x2="106" y2="412"/>
+      <line x1="138" y1="366" x2="138" y2="412"/>
+      <line x1="170" y1="376" x2="170" y2="412"/>
+      <line x1="202" y1="374" x2="202" y2="412"/>
+      <line x1="234" y1="362" x2="234" y2="412"/>
+      <line x1="262" y1="344" x2="262" y2="412"/>
+    </g>
+    <!-- Bridge deck -->
+    <rect x="0" y="408" width="372" height="14" fill="#2A395E"/>
+    <!-- Glowing yellow tram crossing bridge (col 1, row 3) -->
+    <rect x="118" y="392" width="118" height="16" rx="4" fill="#FFD166"/>
+    <rect x="126" y="396" width="18" height="8" rx="1" fill="#FFFDF5"/>
+    <rect x="150" y="396" width="18" height="8" rx="1" fill="#FFFDF5"/>
+    <rect x="174" y="396" width="18" height="8" rx="1" fill="#FFFDF5"/>
+    <rect x="198" y="396" width="18" height="8" rx="1" fill="#FFFDF5"/>
+    <circle cx="232" cy="402" r="3" fill="#FF5C8A"/>
+    <!-- Car lights on left bridge -->
+    <rect x="20" y="398" width="24" height="10" rx="3" fill="#4CC9F0"/>
+    <circle cx="44" cy="404" r="3" fill="#FFF8B0"/>
+    <circle cx="20" cy="404" r="3" fill="#FF4D6D"/>
+  </g>
+
+  <!-- Promenade & pier wall (col 3..4, row 3) -->
+  <rect x="366" y="408" width="234" height="22" fill="#3D4663"/>
+  <rect x="366" y="404" width="234" height="6" fill="#8C99B5"/>
+  <!-- Streetlamps along promenade -->
+  <g>
+    <line x1="398" y1="404" x2="398" y2="372" stroke="#1B223B" stroke-width="3.5"/>
+    <circle cx="398" cy="368" r="7" fill="#FFF2A6"/>
+    <line x1="468" y1="404" x2="468" y2="372" stroke="#1B223B" stroke-width="3.5"/>
+    <circle cx="468" cy="368" r="7" fill="#FFF2A6"/>
+    <line x1="544" y1="404" x2="544" y2="372" stroke="#1B223B" stroke-width="3.5"/>
+    <circle cx="544" cy="368" r="7" fill="#4CC9F0"/>
+  </g>
+
+  <!-- Night River (y: 430..600) -->
+  <rect x="0" y="430" width="600" height="170" fill="url(#riverGrad)"/>
+
+  <!-- Shimmering colorful reflections across all 5 bottom columns -->
+  <!-- Col 0: Moon & red bridge reflections -->
+  <g opacity="0.82">
+    <rect x="42" y="446" width="46" height="6" rx="3" fill="#FFF1B0"/>
+    <rect x="32" y="464" width="64" height="6" rx="3" fill="#FFD166"/>
+    <rect x="48" y="484" width="36" height="5" rx="2.5" fill="#FFF1B0"/>
+    <rect x="20" y="514" width="54" height="6" rx="3" fill="#D64550"/>
+    <rect x="36" y="540" width="66" height="6" rx="3" fill="#FFD166"/>
+    <rect x="18" y="568" width="48" height="6" rx="3" fill="#4CC9F0"/>
+  </g>
+
+  <!-- Col 1: Clock tower reflections + illuminated river ferry boat -->
+  <g opacity="0.8">
+    <rect x="148" y="446" width="54" height="6" rx="3" fill="#FFD166"/>
+    <rect x="140" y="464" width="66" height="6" rx="3" fill="#FF9F1C"/>
+    <rect x="156" y="556" width="60" height="6" rx="3" fill="#FF5C8A"/>
+    <rect x="136" y="576" width="76" height="6" rx="3" fill="#FFD166"/>
+  </g>
+  <!-- Ferry boat (col 1, row 4) -->
+  <g>
+    <path d="M126 516 L232 516 L218 538 L138 538 Z" fill="#E63946"/>
+    <rect x="144" y="498" width="68" height="18" rx="4" fill="#F8F9FA"/>
+    <rect x="152" y="503" width="12" height="9" rx="2" fill="#FFD166"/>
+    <rect x="170" y="503" width="12" height="9" rx="2" fill="#FFD166"/>
+    <rect x="188" y="503" width="12" height="9" rx="2" fill="#FFD166"/>
+    <rect x="176" y="486" width="10" height="12" fill="#1D3557"/>
+    <circle cx="222" cy="524" r="3" fill="#FFF3B0"/>
+  </g>
+
+  <!-- Col 2: Central skyscraper cyan/gold/pink reflections -->
+  <g opacity="0.85">
+    <rect x="260" y="448" width="72" height="7" rx="3.5" fill="#4CC9F0"/>
+    <rect x="270" y="468" width="56" height="6" rx="3" fill="#FFD166"/>
+    <rect x="252" y="490" width="84" height="7" rx="3.5" fill="#FF70A6"/>
+    <rect x="266" y="514" width="62" height="6" rx="3" fill="#4CC9F0"/>
+    <rect x="254" y="538" width="80" height="7" rx="3.5" fill="#FFD166"/>
+    <rect x="272" y="562" width="54" height="6" rx="3" fill="#FF70A6"/>
+    <rect x="258" y="582" width="70" height="5" rx="2.5" fill="#4CC9F0"/>
+  </g>
+
+  <!-- Col 3: Warm promenade reflections + lantern sailboat -->
+  <g opacity="0.8">
+    <rect x="386" y="446" width="68" height="6" rx="3" fill="#FFBE55"/>
+    <rect x="398" y="468" width="50" height="6" rx="3" fill="#06D6A0"/>
+    <rect x="380" y="556" width="74" height="6" rx="3" fill="#FFD166"/>
+    <rect x="400" y="578" width="52" height="5" rx="2.5" fill="#FF9F1C"/>
+  </g>
+  <!-- Small lantern boat (col 3, row 4) -->
+  <g>
+    <line x1="422" y1="478" x2="422" y2="528" stroke="#D9E4EC" stroke-width="3"/>
+    <polygon points="422,482 454,522 422,522" fill="#FFF8E7"/>
+    <polygon points="419,492 396,522 419,522" fill="#FFD166"/>
+    <path d="M390 526 L458 526 L448 542 L400 542 Z" fill="#2A9D8F"/>
+    <circle cx="422" cy="516" r="4" fill="#FF9F1C"/>
+  </g>
+
+  <!-- Col 4: Ferris wheel rainbow ripples + wooden dock pilings -->
+  <g opacity="0.88">
+    <rect x="492" y="446" width="82" height="7" rx="3.5" fill="#FF5C8A"/>
+    <rect x="506" y="468" width="66" height="6" rx="3" fill="#4CC9F0"/>
+    <rect x="488" y="492" width="90" height="7" rx="3.5" fill="#FFD166"/>
+    <rect x="502" y="516" width="72" height="6" rx="3" fill="#06D6A0"/>
+    <rect x="492" y="542" width="84" height="7" rx="3.5" fill="#FF5C8A"/>
+    <rect x="510" y="568" width="62" height="6" rx="3" fill="#FFD166"/>
+  </g>
+  <!-- Wooden dock pilings on bottom right -->
+  <g fill="#5C3A21">
+    <rect x="562" y="528" width="12" height="72" rx="3"/>
+    <rect x="582" y="540" width="12" height="60" rx="3"/>
+    <rect x="556" y="548" width="44" height="8" rx="2" fill="#8D5524"/>
+  </g>
+</svg>

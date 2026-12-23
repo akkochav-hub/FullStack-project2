@@ -1,59 +1,122 @@
-// Slide Puzzle - sliding picture puzzle: put the pieces of the sky back in order
+// Slide Puzzle - sliding picture puzzle: put the picture pieces back in order
+//
+// The code has three parts:
+//   game state - plain variables and arrays (tiles, moves, seconds, settings)
+//   game logic - changes only the state (shuffling, moving, checking, scoring)
+//   drawing    - copies the state to the page (piece positions, progress bar)
+//
+// Every size, timing, score factor and option is defined once, here.
 
 let currentUser = requireLogin();
 
+// ---------- constants (sizes, timing and scoring) ----------
+const BOARD_MAX_WIDTH = 420;     // max width of board and progress bar (pixels)
+const SHUFFLE_FACTOR = 20;       // random moves per cell when shuffling
+const CLOCK_MS = 1000;           // clock ticks every second
+const HINT_SECONDS = 2;          // full picture is shown for 2 seconds
+const HINT_MS = HINT_SECONDS * 1000;
+const SCORE_BASE_FACTOR = 40;    // base points: size^3 * 40
+const MOVE_PENALTY = 2;          // points lost per move
+const SECOND_PENALTY = 1;        // points lost per second
+const HINT_PENALTY = 50;         // points lost per hint
+const MIN_SCORE = 50;            // lowest possible score
+
+// ---------- options for the settings window ----------
+const LEVELS = {
+  easy:   { name: "קל (3×3)",     size: 3 },
+  medium: { name: "בינוני (4×4)", size: 4 },
+  hard:   { name: "קשה (5×5)",    size: 5 }
+};
+
+const PICTURES = {
+  sky:  { name: "שמיים",     emoji: "🌌", file: "puzzle-sky.svg",  description: "תמונת השמיים" },
+  sea:  { name: "ים",        emoji: "🌊", file: "puzzle-sea.svg",  description: "תמונת הים" },
+  city: { name: "עיר בלילה", emoji: "🌃", file: "puzzle-city.svg", description: "תמונת העיר בלילה" }
+};
+
+// The game as it was first built. A user's saved choices replace these.
+const DEFAULT_SETTINGS = { level: "easy", picture: "sky", showNumbers: false };
+
+// ---------- page elements ----------
 let board = document.getElementById("board");
+let levelNameText = document.getElementById("levelName");
 let movesText = document.getElementById("moves");
 let timeText = document.getElementById("time");
 let bestText = document.getElementById("best");
 let progressBar = document.getElementById("progressBar");
 let message = document.getElementById("message");
+let instructionsText = document.getElementById("instructions");
 let startBtn = document.getElementById("startBtn");
-let levelSelect = document.getElementById("level");
 let undoBtn = document.getElementById("undoBtn");
 let hintBtn = document.getElementById("hintBtn");
-let numbersBox = document.getElementById("showNumbers");
+let settingsBtn = document.getElementById("settingsBtn");
+let settingsOverlay = document.getElementById("settingsOverlay");
+let showNumbersInput = document.getElementById("showNumbersInput");
 
-let size = 3;           // pieces in a row (3, 4 or 5)
-let tiles = [];         // tiles[cell] = piece number on that cell, 0 = empty cell
-let pieces = [];        // pieces[number] = the element of that piece
-let moveHistory = [];       // cells the moved pieces landed on, for undo
+// ---------- game state ----------
+let settings = loadSettings();
+let draftSettings = null;        // choices in the open settings window
+let settingsOpen = false;
+let size = LEVELS[settings.level].size;
+let tiles = [];                  // tiles[cell] = piece number on that cell, 0 = empty cell
+let pieces = [];                 // pieces[number] = the element of that piece
+let moveHistory = [];            // cells the moved pieces landed on, for undo
 let moves = 0;
 let seconds = 0;
 let hints = 0;
-let clockTimer = null;  // starts on the first move
+let clockTimer = null;           // active interval while the clock is ticking
+let clockStarted = false;        // becomes true on the first move of a game
+let hintTimer = null;
 let playing = false;
 
+setPageSizes();
+buildSettingsChoices();
+applySettings();
 if (currentUser !== null) {
   bestText.textContent = currentUser.games.slidePuzzle.best;
 }
 
+// ---------- controls ----------
 startBtn.addEventListener("click", startGame);
 undoBtn.addEventListener("click", undoMove);
 hintBtn.addEventListener("click", showHint);
 document.addEventListener("keydown", moveByKey);
 
-// Show or hide the number on every piece
-numbersBox.addEventListener("change", function () {
-  board.classList.toggle("show-numbers", numbersBox.checked);
+settingsBtn.addEventListener("click", openSettings);
+showNumbersInput.addEventListener("change", function () {
+  if (draftSettings !== null) {
+    draftSettings.showNumbers = showNumbersInput.checked;
+  }
+});
+document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
+document.getElementById("cancelSettingsBtn").addEventListener("click", function () {
+  closeSettings(true);
 });
 
 startGame();
 
+// ---------- game logic ----------
+
 // Build a solved board of the chosen size, mix it and draw the pieces
 function startGame() {
-  size = parseInt(levelSelect.value);
+  if (settingsOpen) {
+    closeSettings(false);
+  }
+
+  size = LEVELS[settings.level].size;
 
   tiles = [];
   for (let i = 1; i < size * size; i++) {
     tiles.push(i);
   }
   tiles.push(0);
-  shuffle(size * size * 20);
+  shuffle(size * size * SHUFFLE_FACTOR);
   createPieces();
 
-  clearInterval(clockTimer);
-  clockTimer = null;
+  stopClock();
+  clockStarted = false;
+  clearTimeout(hintTimer);
+  hintTimer = null;
   moveHistory = [];
   moves = 0;
   seconds = 0;
@@ -62,7 +125,7 @@ function startGame() {
   timeText.textContent = seconds;
   message.textContent = "";
   message.className = "";
-  board.classList.remove("solved");
+  board.classList.remove("solved", "peek");
   undoBtn.disabled = true;
   hintBtn.disabled = false;
   playing = true;
@@ -111,6 +174,168 @@ function shuffle(steps) {
   }
 }
 
+// Move the piece on a cell into the empty cell, if they are next to each other
+function moveTile(cell, piece) {
+  if (!playing || settingsOpen) {
+    return;
+  }
+
+  let empty = tiles.indexOf(0);
+  if (!neighbors(empty).includes(cell)) {
+    // not a legal move - shake the piece (duration is defined in CSS)
+    piece.classList.remove("shake");
+    void piece.offsetWidth;
+    piece.classList.add("shake");
+    return;
+  }
+
+  swapWithEmpty(cell);
+  moveHistory.push(empty);
+  undoBtn.disabled = false;
+  countMove();
+  updateBoard();
+
+  if (isSolved()) {
+    endGame();
+  }
+}
+
+// Swap the piece on a cell with the empty cell
+function swapWithEmpty(cell) {
+  let empty = tiles.indexOf(0);
+  tiles[empty] = tiles[cell];
+  tiles[cell] = 0;
+}
+
+// Add one move, and start the clock on the first move
+function countMove() {
+  moves++;
+  movesText.textContent = moves;
+
+  if (!clockStarted) {
+    startClock();
+  }
+}
+
+function startClock() {
+  if (clockTimer !== null) {
+    return;
+  }
+  clockStarted = true;
+  clockTimer = setInterval(function () {
+    seconds++;
+    timeText.textContent = seconds;
+  }, CLOCK_MS);
+}
+
+function stopClock() {
+  clearInterval(clockTimer);
+  clockTimer = null;
+}
+
+// Move the last moved piece back (counts as a move)
+function undoMove() {
+  if (!playing || settingsOpen || moveHistory.length === 0) {
+    return;
+  }
+  swapWithEmpty(moveHistory.pop());
+  countMove();
+  undoBtn.disabled = moveHistory.length === 0;
+  updateBoard();
+}
+
+// Arrow keys slide the piece next to the empty cell into it
+function moveByKey(event) {
+  if (!playing || settingsOpen) {
+    return;
+  }
+
+  let empty = tiles.indexOf(0);
+  let row = Math.floor(empty / size);
+  let col = empty % size;
+  let cell = -1;
+
+  if (event.key === "ArrowUp" && row < size - 1) {
+    cell = empty + size;
+  }
+  if (event.key === "ArrowDown" && row > 0) {
+    cell = empty - size;
+  }
+  if (event.key === "ArrowLeft" && col < size - 1) {
+    cell = empty + 1;
+  }
+  if (event.key === "ArrowRight" && col > 0) {
+    cell = empty - 1;
+  }
+
+  if (cell !== -1) {
+    event.preventDefault();   // don't scroll the page
+    moveTile(cell, pieces[tiles[cell]]);
+  }
+}
+
+// Show the full picture briefly; every hint costs points
+function showHint() {
+  if (!playing || settingsOpen) {
+    return;
+  }
+  hints++;
+  board.classList.add("peek");
+  hintBtn.disabled = true;
+
+  hintTimer = setTimeout(function () {
+    hintTimer = null;
+    board.classList.remove("peek");
+    hintBtn.disabled = !playing;
+  }, HINT_MS);
+}
+
+// True if every piece is on its home cell and the empty cell is last
+function isSolved() {
+  for (let i = 0; i < tiles.length - 1; i++) {
+    if (tiles[i] !== i + 1) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Score: bigger board = more points; moves, seconds and hints cost points
+function calcScore() {
+  let points = size * size * size * SCORE_BASE_FACTOR -
+               moves * MOVE_PENALTY -
+               seconds * SECOND_PENALTY -
+               hints * HINT_PENALTY;
+  return Math.max(points, MIN_SCORE);
+}
+
+// Stop the game, complete the picture, save a new best score
+function endGame() {
+  playing = false;
+  stopClock();
+  clearTimeout(hintTimer);
+  hintTimer = null;
+  board.classList.remove("peek");
+  board.classList.add("solved");
+  undoBtn.disabled = true;
+  hintBtn.disabled = true;
+
+  let score = calcScore();
+  message.textContent = "כל הכבוד! הרכבת את התמונה ב-" + moves + " צעדים ו-" +
+                        seconds + " שניות. ניקוד: " + score;
+  message.className = "message-success";
+
+  if (currentUser !== null) {
+    let isNewBest = recordGameResult(currentUser.id, "slidePuzzle", score);
+    if (isNewBest) {
+      bestText.textContent = score;
+      message.textContent = "שיא חדש! " + message.textContent;
+    }
+  }
+}
+
+// ---------- drawing ----------
+
 // Create one element per piece. Each piece shows the part of the
 // picture that belongs to its home cell, and keeps it all game.
 function createPieces() {
@@ -128,6 +353,10 @@ function createPieces() {
     piece.style.backgroundSize = size * 100 + "%";
     piece.style.backgroundPosition = homeCol * 100 / (size - 1) + "% " +
                                      homeRow * 100 / (size - 1) + "%";
+
+    piece.addEventListener("animationend", function () {
+      piece.classList.remove("shake");
+    });
 
     let label = document.createElement("span");
     label.className = "tile-number";
@@ -175,141 +404,98 @@ function updateBoard() {
   progressBar.textContent = percent + "%";
 }
 
-// Move the piece on a cell into the empty cell, if they are next to each other
-function moveTile(cell, piece) {
-  if (!playing) {
+// Max board width from the single constant above (CSS keeps it responsive)
+function setPageSizes() {
+  document.documentElement.style.setProperty("--board-max-width", BOARD_MAX_WIDTH + "px");
+}
+
+// ---------- settings ----------
+
+// The user's saved choices, filled up with the defaults
+function loadSettings() {
+  let saved = {};
+  if (currentUser !== null && currentUser.settings && currentUser.settings.slidePuzzle) {
+    saved = currentUser.settings.slidePuzzle;
+  }
+  let merged = Object.assign({}, DEFAULT_SETTINGS, saved);
+  if (!LEVELS[merged.level]) {
+    merged.level = DEFAULT_SETTINGS.level;
+  }
+  if (!PICTURES[merged.picture]) {
+    merged.picture = DEFAULT_SETTINGS.picture;
+  }
+  merged.showNumbers = Boolean(merged.showNumbers);
+  return merged;
+}
+
+// Use the current settings: picture, numbers, level name and instructions
+function applySettings() {
+  let level = LEVELS[settings.level];
+  let picture = PICTURES[settings.picture];
+  let imageUrl = new URL("../media/images/" + picture.file, location.href).href;
+
+  board.style.setProperty("--puzzle-image", 'url("' + imageUrl + '")');
+  board.classList.toggle("show-numbers", settings.showNumbers);
+  levelNameText.textContent = level.name;
+
+  instructionsText.textContent = "";
+  instructionsText.append(
+    "הרכב מחדש את " + picture.description + ". לחץ על חלק שצמוד למשבצת הריקה, או השתמש בחצים.",
+    document.createElement("br"),
+    "רמז מציג את התמונה המלאה ל-" + HINT_SECONDS + " שניות ועולה " + HINT_PENALTY + " נקודות."
+  );
+}
+
+// One button for every option - the lists above are the only source
+function buildSettingsChoices() {
+  buildChoices("levelChoices", LEVELS, function (option) {
+    return option.name;
+  }, function (key) {
+    draftSettings.level = key;
+  });
+  buildChoices("pictureChoices", PICTURES, function (option) {
+    return option.emoji + " " + option.name;
+  }, function (key) {
+    draftSettings.picture = key;
+  });
+}
+
+function openSettings() {
+  if (settingsOpen) {
     return;
   }
+  settingsOpen = true;
+  stopClock();
 
-  let empty = tiles.indexOf(0);
-  if (!neighbors(empty).includes(cell)) {
-    // not a legal move - shake the piece
-    piece.classList.add("shake");
-    setTimeout(function () {
-      piece.classList.remove("shake");
-    }, 300);
-    return;
+  draftSettings = Object.assign({}, settings);
+  markSelected(document.getElementById("levelChoices"), draftSettings.level);
+  markSelected(document.getElementById("pictureChoices"), draftSettings.picture);
+  showNumbersInput.checked = draftSettings.showNumbers;
+  settingsOverlay.classList.remove("hidden");
+}
+
+function saveSettings() {
+  let levelChanged = draftSettings.level !== settings.level;
+  settings = draftSettings;
+  if (currentUser !== null) {
+    saveGameSettings(currentUser.id, "slidePuzzle", settings);
   }
+  applySettings();
 
-  swapWithEmpty(cell);
-  moveHistory.push(empty);
-  undoBtn.disabled = false;
-  countMove();
-  updateBoard();
-
-  if (isSolved()) {
-    endGame();
+  if (levelChanged) {
+    closeSettings(false);
+    startGame();
+  } else {
+    closeSettings(true);
   }
 }
 
-// Swap the piece on a cell with the empty cell
-function swapWithEmpty(cell) {
-  let empty = tiles.indexOf(0);
-  tiles[empty] = tiles[cell];
-  tiles[cell] = 0;
-}
-
-// Add one move, and start the clock on the first move
-function countMove() {
-  moves++;
-  movesText.textContent = moves;
-
-  if (clockTimer === null) {
-    clockTimer = setInterval(function () {
-      seconds++;
-      timeText.textContent = seconds;
-    }, 1000);
-  }
-}
-
-// Move the last moved piece back (counts as a move)
-function undoMove() {
-  if (!playing || moveHistory.length === 0) {
-    return;
-  }
-  swapWithEmpty(moveHistory.pop());
-  countMove();
-  undoBtn.disabled = moveHistory.length === 0;
-  updateBoard();
-}
-
-// Arrow keys slide the piece next to the empty cell into it
-function moveByKey(event) {
-  if (!playing) {
-    return;
-  }
-
-  let empty = tiles.indexOf(0);
-  let row = Math.floor(empty / size);
-  let col = empty % size;
-  let cell = -1;
-
-  if (event.key === "ArrowUp" && row < size - 1) {
-    cell = empty + size;
-  }
-  if (event.key === "ArrowDown" && row > 0) {
-    cell = empty - size;
-  }
-  if (event.key === "ArrowLeft" && col < size - 1) {
-    cell = empty + 1;
-  }
-  if (event.key === "ArrowRight" && col > 0) {
-    cell = empty - 1;
-  }
-
-  if (cell !== -1) {
-    event.preventDefault();   // don't scroll the page
-    moveTile(cell, pieces[tiles[cell]]);
-  }
-}
-
-// Show the full picture for 2 seconds; every hint costs points
-function showHint() {
-  if (!playing) {
-    return;
-  }
-  hints++;
-  board.classList.add("peek");
-  hintBtn.disabled = true;
-
-  setTimeout(function () {
-    board.classList.remove("peek");
-    hintBtn.disabled = !playing;
-  }, 2000);
-}
-
-// True if every piece is on its home cell and the empty cell is last
-function isSolved() {
-  for (let i = 0; i < tiles.length - 1; i++) {
-    if (tiles[i] !== i + 1) {
-      return false;
-    }
-  }
-  return true;
-}
-
-// Score: bigger board = more points; moves, seconds and hints cost points
-function calcScore() {
-  let points = size * size * size * 40 - moves * 2 - seconds - hints * 50;
-  return Math.max(points, 50);
-}
-
-// Stop the game, complete the picture, save a new best score
-function endGame() {
-  playing = false;
-  clearInterval(clockTimer);
-  board.classList.add("solved");
-  undoBtn.disabled = true;
-  hintBtn.disabled = true;
-
-  let score = calcScore();
-  message.textContent = "כל הכבוד! הרכבת את התמונה ב-" + moves + " צעדים ו-" +
-                        seconds + " שניות. ניקוד: " + score;
-  message.className = "message-success";
-
-  let isNewBest = recordGameResult(currentUser.id, "slidePuzzle", score);
-  if (isNewBest) {
-    bestText.textContent = score;
-    message.textContent = "שיא חדש! " + message.textContent;
+// Close the window; resume the clock only if a game is running and already started
+function closeSettings(resumeClock) {
+  settingsOpen = false;
+  draftSettings = null;
+  settingsOverlay.classList.add("hidden");
+  if (resumeClock && playing && clockStarted) {
+    startClock();
   }
 }
