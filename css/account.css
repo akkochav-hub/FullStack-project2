@@ -2,11 +2,6 @@ h2 {
   text-align: center;
 }
 
-input:disabled {
-  background-color: #eee;
-  color: #777;
-}
-
 .password-label-row {
   display: flex;
   justify-content: space-between;

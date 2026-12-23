@@ -1,4 +1,4 @@
-// Account page - edit name, email and password. The username is permanent.
+// Account page - edit username, name, email and password
 
 let currentUser = requireLogin();
 if (isGuest(currentUser)) {
@@ -18,6 +18,7 @@ if (currentUser !== null) {
 accountForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
+  let username = document.getElementById("username").value;
   let fullName = document.getElementById("fullName").value;
   let email = document.getElementById("email").value;
   let newPassword = document.getElementById("newPassword").value;
@@ -41,7 +42,19 @@ accountForm.addEventListener("submit", function (event) {
     }
   }
 
-  currentUser = updateDetails(currentUser.id, fullName, email, newPassword);
+  // A new username must be valid and free (storage check last)
+  if (username !== currentUser.username) {
+    if (!isValidUsername(username)) {
+      showMessage("שם משתמש: לפחות 3 תווים, אותיות באנגלית וספרות, ומתחיל באות", false);
+      return;
+    }
+    if (findUserByUsername(username) !== null) {
+      showMessage("שם המשתמש כבר תפוס", false);
+      return;
+    }
+  }
+
+  currentUser = updateDetails(currentUser.id, username, fullName, email, newPassword);
   showMessage("הפרטים נשמרו", true);
 });
 

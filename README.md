@@ -18,18 +18,34 @@ Each way keeps its own users and scores.
 - `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level, objects and board background)
 - `html/slide-puzzle.html` - Slide Puzzle (logic game, with a settings window: level, picture and numbers)
 - `html/minesweeper.html` - Minesweeper (logic game, with a settings window: level, mine, flag and board color)
-- `html/account.html` - account details: name, email and password
+- `html/account.html` - account details: username, name, email and password
 
 ## Data
 - **localStorage** - key `users`: an object of all users, by a permanent `id`.
   Each user: id, username, fullName, email, password, failedLogins, blockedUntil,
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
   settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - saved from each game's settings window.
+  The `id` is not shown to users. It never changes and is never reused, so each user is
+  identified forever, even after changing the username.
   Key `nextUserId`: the id for the next new user.
   Key `guestUser`: temporary user object for guest mode (id `"guest"`, deleted on logout or regular login).
   All access goes through the helper functions in `js/common/storage.js`.
 - **cookie** - `currentUserId`: the logged-in user's id, for one hour.
   Opened directly from a file: key `currentUserSession` in localStorage instead (id and end time).
+
+## For developers: export the users
+Open the site, press `F12`, and paste this in the **Console** tab. It downloads the users as a JSON file:
+
+```js
+let users = JSON.parse(localStorage.getItem("users"));
+let link = document.createElement("a");
+link.href = URL.createObjectURL(new Blob([JSON.stringify(users, null, 2)]));
+link.download = "starPlay-users.json";
+link.click();
+```
+
+- Live Server and opening from a file keep separate lists - run it in the one you need.
+- The file includes passwords in plain text: don't share it or save it in the project folder.
 
 ## Structure
 - `css/` - `main.css` (shared) + one file per page
@@ -50,7 +66,7 @@ All fixed (22.12.2026), after the project review.
 - **Naming** - some names are too general (`game-motion`, `createItem`, `item`).
   Solution: descriptive names (`catch-stars`, `createFallingObject`).
 - **User identity** - the username is the storage key, so it can't change safely.
-  Solution: a permanent `id` for each user as the key; no rename or delete.
+  Solution: a permanent `id` for each user as the key, so the username can change (from the account page).
 - **Game structure** - the motion game keeps its state in the DOM.
   Solution: keep the state in an array, and separate the game logic from drawing.
 - **Storage helpers** - pages update user fields and save by themselves.

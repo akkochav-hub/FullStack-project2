@@ -5,7 +5,7 @@
 // key "guestUser":  temporary user object for guest mode (id "guest", same shape, deleted on logout or regular login)
 //
 // Each user:
-//   id (permanent), username (permanent), fullName, email, password,
+//   id (permanent), username (unique, can change), fullName, email, password,
 //   failedLogins, blockedUntil, loginCount, lastLogin,
 //   games: { <gameKey>: { best, plays }, ... } - built from playable games in games-list.js,
 //   settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - only after the user saves game settings
@@ -282,9 +282,11 @@ function recordGameResult(id, gameKey, score) {
   return isNewBest;
 }
 
-// Change name, email and (if given) password. The username stays.
-function updateDetails(id, fullName, email, newPassword) {
+// Change username, name, email and (if given) password. The id never changes,
+// so scores and settings stay with the user.
+function updateDetails(id, username, fullName, email, newPassword) {
   return updateUser(id, function (user) {
+    user.username = username;
     user.fullName = fullName;
     user.email = email;
     if (newPassword !== "") {

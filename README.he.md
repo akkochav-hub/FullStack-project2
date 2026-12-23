@@ -20,18 +20,34 @@
 - ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה, פריטים וצבע רקע)
 - ‏`html/slide-puzzle.html` ‏- פאזל הזזה (משחק לוגיקה, עם חלון הגדרות: רמה, תמונה ומספרים)
 - ‏`html/minesweeper.html` ‏- שולה מוקשים (משחק לוגיקה, עם חלון הגדרות: רמה, מוקש, דגל וצבע לוח)
-- ‏`html/account.html` ‏- פרטי משתמש: שם, מייל וסיסמה
+- ‏`html/account.html` ‏- פרטי משתמש: שם משתמש, שם מלא, מייל וסיסמה
 
 ## נתונים
 - ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי `id` קבוע.
   לכל משתמש: id, username, fullName, email, password, failedLogins, blockedUntil,
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
   settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - נשמר מחלון ההגדרות של כל משחק.
+  ה-`id` לא מוצג למשתמשים. הוא לא משתנה ולא ניתן שוב למישהו אחר, כך שכל משתמש
+  מזוהה לתמיד, גם אחרי שינוי שם המשתמש.
   המפתח `nextUserId`: ה-id של המשתמש החדש הבא.
   המפתח `guestUser`: משתמש זמני למצב אורח (id `"guest"`, נמחק ביציאה או בכניסת משתמש רגיל).
   כל הגישה לנתונים עוברת דרך פונקציות העזר ב-`js/common/storage.js`.
 - ‏**עוגייה** ‏- `currentUserId`: ה-id של המשתמש המחובר, לשעה.
   בפתיחה ישירה מקובץ: במקום זה, המפתח `currentUserSession` ב-localStorage (id ושעת הסיום).
+
+## למפתחים: ייצוא רשימת המשתמשים
+פותחים את האתר, לוחצים `F12`, ומדביקים את זה בלשונית **Console**. יורד קובץ JSON עם כל המשתמשים:
+
+```js
+let users = JSON.parse(localStorage.getItem("users"));
+let link = document.createElement("a");
+link.href = URL.createObjectURL(new Blob([JSON.stringify(users, null, 2)]));
+link.download = "starPlay-users.json";
+link.click();
+```
+
+- ‏ל-Live Server ולפתיחה מקובץ יש רשימות נפרדות. מריצים במקום שרוצים לייצא ממנו.
+- ‏הקובץ כולל את הסיסמאות ללא הצפנה: לא לשתף אותו, ולא לשמור אותו בתיקיית הפרויקט.
 
 ## מבנה
 - ‏`css/` ‏- `main.css` (משותף) וקובץ לכל עמוד
@@ -52,7 +68,7 @@
 - ‏**שמות** ‏- חלק מהשמות כלליים מדי (`game-motion`, `createItem`, `item`).
   פתרון: שמות שמתארים את התוכן (`catch-stars`, `createFallingObject`).
 - ‏**זהות המשתמש** ‏- שם המשתמש הוא המפתח באחסון, ולכן אי אפשר לשנות אותו בבטחה.
-  פתרון: `id` קבוע לכל משתמש כמפתח; בלי שינוי שם ובלי מחיקה.
+  פתרון: `id` קבוע לכל משתמש כמפתח, ולכן אפשר לשנות את שם המשתמש (בעמוד פרטי משתמש).
 - ‏**מבנה המשחק** ‏- משחק התנועה שומר את המצב שלו ב-DOM.
   פתרון: לשמור את המצב במערך, ולהפריד בין הלוגיקה של המשחק לבין הציור.
 - ‏**פונקציות עזר לאחסון** ‏- העמודים מעדכנים שדות ושומרים בעצמם.
