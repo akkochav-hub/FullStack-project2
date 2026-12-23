@@ -6,13 +6,21 @@
 // Each user:
 //   id (permanent), username (permanent), fullName, email, password,
 //   failedLogins, blockedUntil, loginCount, lastLogin,
-//   games: { catchStars: { best, plays }, slidePuzzle: { best, plays } },
+//   games: { <gameKey>: { best, plays }, ... } - built from playable games in games-list.js,
 //   settings: { catchStars: { level, good, bad }, slidePuzzle: { level, picture, showNumbers } } - only after the user saves game settings
 
 const MIN_PASSWORD_LENGTH = 6;
 const MAX_FAILED_LOGINS = 3;
 const BLOCK_MINUTES = 5;
-const GAME_KEYS = ["catchStars", "slidePuzzle"];
+
+// Build an empty stats object ({ best: 0, plays: 0 }) for every playable game
+function emptyGames() {
+  let games = {};
+  for (let game of getPlayableGames()) {
+    games[game.key] = { best: 0, plays: 0 };
+  }
+  return games;
+}
 
 // ---------- low level: the whole users object ----------
 
@@ -22,7 +30,7 @@ function loadUsers() {
   if (saved === null) {
     return {};
   }
-  return upgradeOldData(JSON.parse(saved));
+  return ensureUserGames(upgradeOldData(JSON.parse(saved)));
 }
 
 // Save the object of all users
@@ -60,6 +68,30 @@ function upgradeOldData(users) {
   }
   saveUsers(upgraded);
   return upgraded;
+}
+
+// Add missing playable games ({ best: 0, plays: 0 }) to existing users without touching saved data
+function ensureUserGames(users) {
+  let playableGames = getPlayableGames();
+  let changed = false;
+
+  for (let user of Object.values(users)) {
+    if (user.games === undefined) {
+      user.games = {};
+      changed = true;
+    }
+    for (let game of playableGames) {
+      if (user.games[game.key] === undefined) {
+        user.games[game.key] = { best: 0, plays: 0 };
+        changed = true;
+      }
+    }
+  }
+
+  if (changed) {
+    saveUsers(users);
+  }
+  return users;
 }
 
 // Return a new id and move the counter forward
@@ -142,10 +174,7 @@ function createUser(fullName, username, email, password) {
     blockedUntil: 0,
     loginCount: 0,
     lastLogin: "",
-    games: {
-      catchStars: { best: 0, plays: 0 },
-      slidePuzzle: { best: 0, plays: 0 }
-    }
+    games: emptyGames()
   };
   saveUsers(users);
   return users[id];

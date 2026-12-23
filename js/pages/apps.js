@@ -1,28 +1,24 @@
 // Games page - user stats, game cards and high-score table
+// Built from the single GAMES list in games-list.js
 
 let currentUser = requireLogin();
-
-// All games on the site. page = null means "still in development"
-let games = [
-  { title: "תפוס כוכבים", icon: "⭐", info: "משחק תנועה - תפוס כוכבים והתחמק ממטאורים", page: "catch-stars.html" },
-  { title: "פאזל הזזה", icon: "🧩", info: "משחק לוגיקה - הרכב מחדש את תמונת השמיים", page: "slide-puzzle.html" },
-  { title: "זיכרון קלפים", icon: "🃏", info: "מצא את כל הזוגות", page: null },
-  { title: "שולה מוקשים", icon: "💣", info: "גלה את כל המשבצות בלי לפגוע במוקש", page: null },
-  { title: "איקס עיגול", icon: "❌", info: "שלושה בשורה נגד המחשב", page: null },
-  { title: "חידון כוכבים", icon: "🔭", info: "שאלות על החלל והכוכבים", page: null }
-];
+let playableGames = getPlayableGames();
 
 // Medals for the first three places in the table
-let medals = ["🥇", "🥈", "🥉"];
+const MEDALS = ["🥇", "🥈", "🥉"];
+
+let sortBySelect = document.getElementById("sortBy");
 
 if (currentUser !== null) {
   showUserStats();
   showGames();
-  showScores("catchStars");
+  buildScoresControls();
+  buildScoresHeader();
+  showScores(playableGames[0].key);
 }
 
 // Sort the table again when the user picks another field
-document.getElementById("sortBy").addEventListener("change", function (event) {
+sortBySelect.addEventListener("change", function (event) {
   showScores(event.target.value);
 });
 
@@ -31,12 +27,15 @@ function showUserStats() {
   let box = document.getElementById("userStats");
   let stats = [
     { label: "כניסות לאתר", value: currentUser.loginCount },
-    { label: "כניסה אחרונה", value: currentUser.lastLogin },
-    { label: "שיא בתפוס כוכבים", value: currentUser.games.catchStars.best },
-    { label: "שיא בפאזל הזזה", value: currentUser.games.slidePuzzle.best },
-    { label: "משחקים בתפוס כוכבים", value: currentUser.games.catchStars.plays },
-    { label: "משחקים בפאזל הזזה", value: currentUser.games.slidePuzzle.plays }
+    { label: "כניסה אחרונה", value: currentUser.lastLogin }
   ];
+
+  playableGames.forEach(function (game) {
+    stats.push({ label: "שיא ב" + game.title, value: currentUser.games[game.key].best });
+  });
+  playableGames.forEach(function (game) {
+    stats.push({ label: "משחקים ב" + game.title, value: currentUser.games[game.key].plays });
+  });
 
   stats.forEach(function (stat) {
     let card = document.createElement("div");
@@ -58,7 +57,7 @@ function showUserStats() {
 function showGames() {
   let list = document.getElementById("gamesList");
 
-  games.forEach(function (game) {
+  GAMES.forEach(function (game) {
     let card;
     if (game.page !== null) {
       card = document.createElement("a");
@@ -94,6 +93,38 @@ function showGames() {
   });
 }
 
+// Fill the sort selector from playableGames + login count
+function buildScoresControls() {
+  playableGames.forEach(function (game) {
+    let option = document.createElement("option");
+    option.value = game.key;
+    option.textContent = game.title;
+    sortBySelect.appendChild(option);
+  });
+
+  let loginOption = document.createElement("option");
+  loginOption.value = "loginCount";
+  loginOption.textContent = "מספר כניסות";
+  sortBySelect.appendChild(loginOption);
+}
+
+// Build the table header row from playableGames
+function buildScoresHeader() {
+  let headers = ["#", "שחקן"];
+  playableGames.forEach(function (game) {
+    headers.push(game.title);
+  });
+  headers.push("משחקים", "כניסות", "כניסה אחרונה");
+
+  let row = document.createElement("tr");
+  headers.forEach(function (text) {
+    let cell = document.createElement("th");
+    cell.textContent = text;
+    row.appendChild(cell);
+  });
+  document.getElementById("scoresHead").appendChild(row);
+}
+
 // The number a player is sorted by: a game's best score, or the login count
 function sortValue(player, sortKey) {
   if (sortKey === "loginCount") {
@@ -118,20 +149,17 @@ function showScores(sortKey) {
       row.className = "me";
     }
 
-    let place = index + 1;
-    if (index < medals.length) {
-      place = medals[index];
-    }
+    let place = index < MEDALS.length ? MEDALS[index] : index + 1;
+    let totalPlays = 0;
+    let cells = [place, player.fullName];
 
-    let cells = [
-      place,
-      player.fullName,
-      player.games.catchStars.best,
-      player.games.slidePuzzle.best,
-      player.games.catchStars.plays + player.games.slidePuzzle.plays,
-      player.loginCount,
-      player.lastLogin || "-"
-    ];
+    playableGames.forEach(function (game) {
+      let stats = player.games[game.key];
+      cells.push(stats.best);
+      totalPlays += stats.plays;
+    });
+
+    cells.push(totalPlays, player.loginCount, player.lastLogin || "-");
 
     cells.forEach(function (text) {
       let cell = document.createElement("td");

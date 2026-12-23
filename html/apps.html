@@ -24,29 +24,16 @@
     <h2>טבלת שיאים</h2>
     <div id="tableControls">
       <label for="sortBy">מיון לפי:</label>
-      <select id="sortBy">
-        <option value="catchStars">תפוס כוכבים</option>
-        <option value="slidePuzzle">פאזל הזזה</option>
-        <option value="loginCount">מספר כניסות</option>
-      </select>
+      <select id="sortBy"></select>
     </div>
     <table id="scoresTable">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>שחקן</th>
-          <th>תפוס כוכבים</th>
-          <th>פאזל הזזה</th>
-          <th>משחקים</th>
-          <th>כניסות</th>
-          <th>כניסה אחרונה</th>
-        </tr>
-      </thead>
+      <thead id="scoresHead"></thead>
       <tbody id="scoresBody"></tbody>
     </table>
   </main>
   <footer id="site-footer"></footer>
 
+  <script src="../js/common/games-list.js"></script>
   <script src="../js/common/storage.js"></script>
   <script src="../js/common/session.js"></script>
   <script src="../js/common/layout.js"></script>
