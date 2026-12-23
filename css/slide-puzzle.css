@@ -57,21 +57,7 @@ h2, #message, #instructions {
   border-radius: 10px;
 }
 
-/* Pause and the settings window stop the clock, so both hide the pieces completely */
-#pauseCover {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--accent-gold);
-  background-color: var(--dark-blue);
-  border-radius: 10px;
-}
-
+/* Settings window stops the clock, so it hides the pieces completely */
 #settingsOverlay {
   background-color: var(--dark-blue);
 }

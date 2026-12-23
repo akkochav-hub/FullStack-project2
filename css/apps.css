@@ -14,18 +14,50 @@ h2 {
 .stat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 180px;
-  padding: 16px 24px;
+  gap: 10px;
+  min-width: 190px;
+  padding: 14px 20px;
   text-align: center;
   background-color: white;
   border: 2px solid var(--secondary-brown);
   border-radius: 10px;
 }
 
-.stat b {
-  font-size: 24px;
+.stat-title {
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: 16px;
+  color: var(--secondary-brown);
+  border-bottom: 1px solid #eee;
+}
+
+.stat-items {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.stat-item b {
+  font-size: 22px;
   color: var(--dark-blue);
+}
+
+.stat-item b.stat-small {
+  font-size: 14px;
+  line-height: 1.8;
+  direction: ltr;
+}
+
+.stat-item span {
+  font-size: 13px;
+  color: #555;
 }
 
 /* Game cards */
@@ -94,7 +126,7 @@ h2 {
 
 table {
   width: 100%;
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   border-collapse: collapse;
   background-color: white;

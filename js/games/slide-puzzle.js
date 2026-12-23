@@ -97,6 +97,14 @@ document.getElementById("cancelSettingsBtn").addEventListener("click", function 
   closeSettings(true);
 });
 
+// Warn before leaving or going Back while a game is in progress
+window.addEventListener("beforeunload", function (event) {
+  if (playing && clockStarted) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
+
 startGame();
 
 // ---------- game logic ----------

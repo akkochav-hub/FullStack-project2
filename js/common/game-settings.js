@@ -1,4 +1,4 @@
-// Shared helpers for game settings windows (used by catch-stars and slide-puzzle)
+// Shared helpers for game settings windows (used by catch-stars, slide-puzzle and minesweeper)
 
 // Build one button per option inside boxId; call onSelect(key) when clicked
 function buildChoices(boxId, options, labelOf, onSelect) {
@@ -6,7 +6,15 @@ function buildChoices(boxId, options, labelOf, onSelect) {
   for (let key in options) {
     let button = document.createElement("button");
     button.type = "button";
-    button.textContent = labelOf(options[key]);
+    if (options[key].swatch) {
+      let dot = document.createElement("span");
+      dot.className = "color-swatch";
+      dot.style.backgroundColor = options[key].swatch;
+      button.appendChild(dot);
+      button.appendChild(document.createTextNode(labelOf(options[key])));
+    } else {
+      button.textContent = labelOf(options[key]);
+    }
     button.dataset.key = key;
     button.addEventListener("click", function () {
       onSelect(key);

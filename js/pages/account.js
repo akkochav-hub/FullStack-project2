@@ -45,3 +45,11 @@ function showMessage(text, isSuccess) {
   accountMessage.textContent = text;
   accountMessage.className = isSuccess ? "message-success" : "message-error";
 }
+
+// Show or hide each password field independently
+for (let toggle of document.querySelectorAll(".password-toggle")) {
+  toggle.addEventListener("change", function () {
+    let input = document.getElementById(toggle.dataset.target);
+    input.type = toggle.checked ? "text" : "password";
+  });
+}

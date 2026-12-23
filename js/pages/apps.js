@@ -22,34 +22,56 @@ sortBySelect.addEventListener("change", function (event) {
   showScores(event.target.value);
 });
 
-// Show the logged-in user's activity and best scores
-function showUserStats() {
-  let box = document.getElementById("userStats");
-  let stats = [
-    { label: "כניסות לאתר", value: currentUser.loginCount },
-    { label: "כניסה אחרונה", value: currentUser.lastLogin }
-  ];
+// Build one grouped card in the personal stats section
+function createStatCard(title, items) {
+  let card = document.createElement("div");
+  card.className = "stat";
 
-  playableGames.forEach(function (game) {
-    stats.push({ label: "שיא ב" + game.title, value: currentUser.games[game.key].best });
-  });
-  playableGames.forEach(function (game) {
-    stats.push({ label: "משחקים ב" + game.title, value: currentUser.games[game.key].plays });
-  });
+  let heading = document.createElement("h3");
+  heading.className = "stat-title";
+  heading.textContent = title;
+  card.appendChild(heading);
 
-  stats.forEach(function (stat) {
-    let card = document.createElement("div");
-    card.className = "stat";
+  let row = document.createElement("div");
+  row.className = "stat-items";
+
+  items.forEach(function (item) {
+    let cell = document.createElement("div");
+    cell.className = "stat-item";
 
     let value = document.createElement("b");
-    value.textContent = stat.value;
+    if (item.small) {
+      value.className = "stat-small";
+    }
+    value.textContent = item.value;
 
     let label = document.createElement("span");
-    label.textContent = stat.label;
+    label.textContent = item.label;
 
-    card.appendChild(value);
-    card.appendChild(label);
-    box.appendChild(card);
+    cell.appendChild(value);
+    cell.appendChild(label);
+    row.appendChild(cell);
+  });
+
+  card.appendChild(row);
+  return card;
+}
+
+// Show the logged-in user's activity and per-game stats
+function showUserStats() {
+  let box = document.getElementById("userStats");
+
+  box.appendChild(createStatCard("👤 פעילות", [
+    { label: "כניסות", value: currentUser.loginCount },
+    { label: "כניסה אחרונה", value: currentUser.lastLogin || "-", small: true }
+  ]));
+
+  playableGames.forEach(function (game) {
+    let stats = currentUser.games[game.key];
+    box.appendChild(createStatCard(game.icon + " " + game.title, [
+      { label: "שיא", value: stats.best },
+      { label: "משחקים", value: stats.plays }
+    ]));
   });
 }
 

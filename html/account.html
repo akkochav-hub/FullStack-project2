@@ -24,13 +24,28 @@
       <label for="email">מייל</label>
       <input type="email" id="email" required>
 
-      <label for="newPassword">סיסמה חדשה (לא חובה)</label>
+      <div class="password-label-row">
+        <label for="newPassword">סיסמה חדשה (לא חובה)</label>
+        <label class="show-password">
+          <input type="checkbox" class="password-toggle" data-target="newPassword"> הצג
+        </label>
+      </div>
       <input type="password" id="newPassword" autocomplete="new-password">
 
-      <label for="confirmPassword">אימות סיסמה חדשה</label>
+      <div class="password-label-row">
+        <label for="confirmPassword">אימות סיסמה חדשה</label>
+        <label class="show-password">
+          <input type="checkbox" class="password-toggle" data-target="confirmPassword"> הצג
+        </label>
+      </div>
       <input type="password" id="confirmPassword" autocomplete="new-password">
 
-      <label for="currentPassword">סיסמה נוכחית - לאישור השינויים</label>
+      <div class="password-label-row">
+        <label for="currentPassword">סיסמה נוכחית - לאישור השינויים</label>
+        <label class="show-password">
+          <input type="checkbox" class="password-toggle" data-target="currentPassword"> הצג
+        </label>
+      </div>
       <input type="password" id="currentPassword" autocomplete="current-password" required>
 
       <button type="submit">שמור שינויים</button>

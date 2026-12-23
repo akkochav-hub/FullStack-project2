@@ -1,5 +1,12 @@
 // Login page - check user and password, block after failed tries
 
+// Arrived from the logout button: end the login, and clean the address
+// so that Back to this page doesn't log out again
+if (window.location.search === "?logout") {
+  clearLoginCookie();
+  window.history.replaceState(null, "", window.location.pathname);
+}
+
 // Already logged in - go straight to the games
 if (getLoggedInUser() !== null) {
   window.location.replace("html/apps.html");

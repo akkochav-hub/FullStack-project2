@@ -6,3 +6,19 @@ input:disabled {
   background-color: #eee;
   color: #777;
 }
+
+.password-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.password-label-row label {
+  margin-top: 0;
+}
+
+.password-label-row .show-password {
+  font-size: 13px;
+}

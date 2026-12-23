@@ -35,3 +35,22 @@ h2, #message, #instructions {
   position: absolute;
   text-align: center;
 }
+
+/* Keep all 4 settings sections inside #gameArea without scrolling */
+#settingsPanel {
+  max-width: 460px;
+  padding: 12px 16px;
+}
+
+#settingsPanel .settings-label {
+  margin: 8px 0 4px;
+}
+
+#settingsPanel .choices button {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+#settingsPanel .settings-buttons {
+  margin-top: 12px;
+}

@@ -15,15 +15,16 @@ Each way keeps its own users and scores.
 - `index.html` - login
 - `html/register.html` - registration
 - `html/apps.html` - games list and user stats
-- `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level and objects)
+- `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level, objects and board background)
 - `html/slide-puzzle.html` - Slide Puzzle (logic game, with a settings window: level, picture and numbers)
+- `html/minesweeper.html` - Minesweeper (logic game, with a settings window: level, mine, flag and board color)
 - `html/account.html` - account details: name, email and password
 
 ## Data
 - **localStorage** - key `users`: an object of all users, by a permanent `id`.
   Each user: id, username, fullName, email, password, failedLogins, blockedUntil,
-  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }.
-  settings: { catchStars: { level, good, bad }, slidePuzzle: { level, picture, showNumbers } } - saved from each game's settings window.
+  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
+  settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - saved from each game's settings window.
   Key `nextUserId`: the id for the next new user.
   All access goes through the helper functions in `js/common/storage.js`.
 - **cookie** - `currentUserId`: the logged-in user's id, for one hour.
@@ -31,7 +32,7 @@ Each way keeps its own users and scores.
 
 ## Structure
 - `css/` - `main.css` (shared) + one file per page
-- `js/common/` - shared code (storage, session, layout, game-settings)
+- `js/common/` - shared code (storage, session, layout, game-settings, games-list)
 - `js/pages/` - page logic
 - `js/games/` - game logic
 - `media/` - images and sounds

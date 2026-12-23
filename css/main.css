@@ -217,9 +217,23 @@ button:disabled {
   color: var(--success-green);
 }
 
-/* Shared game settings window (used by catch-stars and slide-puzzle) */
+/* Shared game settings window and pause cover */
 .hidden {
   display: none !important;
+}
+
+#pauseCover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-gold);
+  background-color: var(--dark-blue);
+  border-radius: 10px;
 }
 
 #settingsOverlay {
@@ -288,6 +302,16 @@ button:disabled {
 .choices button.selected {
   border-color: var(--secondary-brown);
   background-color: var(--accent-gold);
+}
+
+.color-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  vertical-align: middle;
 }
 
 .settings-buttons {

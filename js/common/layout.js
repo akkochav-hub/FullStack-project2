@@ -57,10 +57,11 @@ function buildHeader() {
 }
 
 // replace() instead of href: the page we leave is not kept in the history,
-// so the Back button can't return to it
+// so the Back button can't return to it.
+// The login page ends the login ("?logout"), so a user who chooses to stay
+// in the middle of a game stays logged in.
 function logout() {
-  clearLoginCookie();
-  window.location.replace(PATH_PREFIX + "index.html");
+  window.location.replace(PATH_PREFIX + "index.html?logout");
 }
 
 function buildFooter() {

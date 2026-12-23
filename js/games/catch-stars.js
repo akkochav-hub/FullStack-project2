@@ -40,8 +40,15 @@ const BAD_OBJECTS = {
   virus:   { name: "חיידק", emoji: "🦠" }
 };
 
+const BACKGROUNDS = {
+  night:  { name: "כחול כהה", swatch: "#1B1F3B", css: "#1B1F3B" },
+  sea:    { name: "תכלת-ים",  swatch: "#166088", css: "linear-gradient(180deg, #0A3D5C, #1A6B8A)" },
+  forest: { name: "ירוק כהה", swatch: "#2D6247", css: "linear-gradient(180deg, #163325, #285940)" },
+  purple: { name: "סגול כהה", swatch: "#4B2666", css: "linear-gradient(180deg, #2A1947, #522B6B)" }
+};
+
 // The game as it was first built. A user's saved choices replace these.
-const DEFAULT_SETTINGS = { level: "easy", good: "star", bad: "meteor" };
+const DEFAULT_SETTINGS = { level: "easy", good: "star", bad: "meteor", background: "night" };
 
 // ---------- page elements ----------
 let gameArea = document.getElementById("gameArea");
@@ -113,6 +120,14 @@ stopButton.addEventListener("click", endGame);
 settingsButton.addEventListener("click", openSettings);
 document.getElementById("saveSettingsBtn").addEventListener("click", saveSettings);
 document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettings);
+
+// Warn before leaving or going Back while a game is in progress
+window.addEventListener("beforeunload", function (event) {
+  if (isRunning) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
 
 // ---------- game logic (state only) ----------
 
@@ -280,12 +295,26 @@ function loadSettings() {
   if (currentUser !== null && currentUser.settings && currentUser.settings.catchStars) {
     saved = currentUser.settings.catchStars;
   }
-  return Object.assign({}, DEFAULT_SETTINGS, saved);
+  let merged = Object.assign({}, DEFAULT_SETTINGS, saved);
+  if (!LEVELS[merged.level]) {
+    merged.level = DEFAULT_SETTINGS.level;
+  }
+  if (!GOOD_OBJECTS[merged.good]) {
+    merged.good = DEFAULT_SETTINGS.good;
+  }
+  if (!BAD_OBJECTS[merged.bad]) {
+    merged.bad = DEFAULT_SETTINGS.bad;
+  }
+  if (!BACKGROUNDS[merged.background]) {
+    merged.background = DEFAULT_SETTINGS.background;
+  }
+  return merged;
 }
 
-// Use the current settings: level, texts and the look of the objects
+// Use the current settings: level, background, texts and the look of the objects
 function applySettings() {
   level = LEVELS[settings.level];
+  gameArea.style.background = BACKGROUNDS[settings.background].css;
   levelNameText.textContent = level.name;
   instructionsText.textContent = "חצים ימינה ושמאלה להזזת הסל. תפוס " +
     GOOD_OBJECTS[settings.good].emoji + " והתחמק מ-" + BAD_OBJECTS[settings.bad].emoji;
@@ -308,6 +337,11 @@ function buildSettingsChoices() {
   }, function (key) {
     draftSettings.bad = key;
   });
+  buildChoices("backgroundChoices", BACKGROUNDS, function (option) {
+    return option.name;
+  }, function (key) {
+    draftSettings.background = key;
+  });
 }
 
 function openSettings() {
@@ -315,10 +349,14 @@ function openSettings() {
   markSelected(document.getElementById("levelChoices"), draftSettings.level);
   markSelected(document.getElementById("goodChoices"), draftSettings.good);
   markSelected(document.getElementById("badChoices"), draftSettings.bad);
+  markSelected(document.getElementById("backgroundChoices"), draftSettings.background);
   settingsOverlay.classList.remove("hidden");
 }
 
 function saveSettings() {
+  if (draftSettings === null) {
+    return;
+  }
   settings = draftSettings;
   saveGameSettings(currentUser.id, "catchStars", settings);
   applySettings();

@@ -17,15 +17,16 @@
 - ‏`index.html` ‏- כניסה
 - ‏`html/register.html` ‏- הרשמה
 - ‏`html/apps.html` ‏- רשימת המשחקים ונתוני המשתמש
-- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה ופריטים)
+- ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה, פריטים וצבע רקע)
 - ‏`html/slide-puzzle.html` ‏- פאזל הזזה (משחק לוגיקה, עם חלון הגדרות: רמה, תמונה ומספרים)
+- ‏`html/minesweeper.html` ‏- שולה מוקשים (משחק לוגיקה, עם חלון הגדרות: רמה, מוקש, דגל וצבע לוח)
 - ‏`html/account.html` ‏- פרטי משתמש: שם, מייל וסיסמה
 
 ## נתונים
 - ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי `id` קבוע.
   לכל משתמש: id, username, fullName, email, password, failedLogins, blockedUntil,
-  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays } }.
-  settings: { catchStars: { level, good, bad }, slidePuzzle: { level, picture, showNumbers } } - נשמר מחלון ההגדרות של כל משחק.
+  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
+  settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - נשמר מחלון ההגדרות של כל משחק.
   המפתח `nextUserId`: ה-id של המשתמש החדש הבא.
   כל הגישה לנתונים עוברת דרך פונקציות העזר ב-`js/common/storage.js`.
 - ‏**עוגייה** ‏- `currentUserId`: ה-id של המשתמש המחובר, לשעה.
@@ -33,7 +34,7 @@
 
 ## מבנה
 - ‏`css/` ‏- `main.css` (משותף) וקובץ לכל עמוד
-- ‏`js/common/` ‏- קוד משותף (אחסון, חיבור, כותרת ותחתית, הגדרות משחק)
+- ‏`js/common/` ‏- קוד משותף (אחסון, חיבור, כותרת ותחתית, הגדרות משחק, רשימת משחקים)
 - ‏`js/pages/` ‏- הלוגיקה של העמודים
 - ‏`js/games/` ‏- הלוגיקה של המשחקים
 - ‏`media/` ‏- תמונות וצלילים
