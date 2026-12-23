@@ -47,6 +47,8 @@ let progressBar = document.getElementById("progressBar");
 let message = document.getElementById("message");
 let instructionsText = document.getElementById("instructions");
 let startBtn = document.getElementById("startBtn");
+let pauseBtn = document.getElementById("pauseBtn");
+let pauseCover = document.getElementById("pauseCover");
 let undoBtn = document.getElementById("undoBtn");
 let hintBtn = document.getElementById("hintBtn");
 let settingsBtn = document.getElementById("settingsBtn");
@@ -68,6 +70,7 @@ let clockTimer = null;           // active interval while the clock is ticking
 let clockStarted = false;        // becomes true on the first move of a game
 let hintTimer = null;
 let playing = false;
+let isPaused = false;
 
 setPageSizes();
 buildSettingsChoices();
@@ -78,6 +81,7 @@ if (currentUser !== null) {
 
 // ---------- controls ----------
 startBtn.addEventListener("click", startGame);
+pauseBtn.addEventListener("click", togglePause);
 undoBtn.addEventListener("click", undoMove);
 hintBtn.addEventListener("click", showHint);
 document.addEventListener("keydown", moveByKey);
@@ -115,8 +119,8 @@ function startGame() {
 
   stopClock();
   clockStarted = false;
-  clearTimeout(hintTimer);
-  hintTimer = null;
+  endHint();
+  isPaused = false;
   moveHistory = [];
   moves = 0;
   seconds = 0;
@@ -125,12 +129,16 @@ function startGame() {
   timeText.textContent = seconds;
   message.textContent = "";
   message.className = "";
-  board.classList.remove("solved", "peek");
-  undoBtn.disabled = true;
-  hintBtn.disabled = false;
+  board.classList.remove("solved");
   playing = true;
 
   updateBoard();
+  updateControls();
+}
+
+// True if the player can move pieces now
+function canPlay() {
+  return playing && !isPaused && !settingsOpen;
 }
 
 // Return the cells next to a cell: up, down, left, right
@@ -176,7 +184,7 @@ function shuffle(steps) {
 
 // Move the piece on a cell into the empty cell, if they are next to each other
 function moveTile(cell, piece) {
-  if (!playing || settingsOpen) {
+  if (!canPlay()) {
     return;
   }
 
@@ -191,9 +199,9 @@ function moveTile(cell, piece) {
 
   swapWithEmpty(cell);
   moveHistory.push(empty);
-  undoBtn.disabled = false;
   countMove();
   updateBoard();
+  updateControls();
 
   if (isSolved()) {
     endGame();
@@ -233,20 +241,32 @@ function stopClock() {
   clockTimer = null;
 }
 
+// Stop the clock and hide the pieces, or go back to the game
+function togglePause() {
+  isPaused = !isPaused;
+  if (isPaused) {
+    stopClock();
+    endHint();
+  } else {
+    startClock();
+  }
+  updateControls();
+}
+
 // Move the last moved piece back (counts as a move)
 function undoMove() {
-  if (!playing || settingsOpen || moveHistory.length === 0) {
+  if (!canPlay() || moveHistory.length === 0) {
     return;
   }
   swapWithEmpty(moveHistory.pop());
   countMove();
-  undoBtn.disabled = moveHistory.length === 0;
   updateBoard();
+  updateControls();
 }
 
 // Arrow keys slide the piece next to the empty cell into it
 function moveByKey(event) {
-  if (!playing || settingsOpen) {
+  if (!canPlay()) {
     return;
   }
 
@@ -276,18 +296,22 @@ function moveByKey(event) {
 
 // Show the full picture briefly; every hint costs points
 function showHint() {
-  if (!playing || settingsOpen) {
+  if (!canPlay()) {
     return;
   }
   hints++;
   board.classList.add("peek");
-  hintBtn.disabled = true;
-
   hintTimer = setTimeout(function () {
-    hintTimer = null;
-    board.classList.remove("peek");
-    hintBtn.disabled = !playing;
+    endHint();
+    updateControls();
   }, HINT_MS);
+  updateControls();
+}
+
+function endHint() {
+  clearTimeout(hintTimer);
+  hintTimer = null;
+  board.classList.remove("peek");
 }
 
 // True if every piece is on its home cell and the empty cell is last
@@ -313,12 +337,9 @@ function calcScore() {
 function endGame() {
   playing = false;
   stopClock();
-  clearTimeout(hintTimer);
-  hintTimer = null;
-  board.classList.remove("peek");
+  endHint();
   board.classList.add("solved");
-  undoBtn.disabled = true;
-  hintBtn.disabled = true;
+  updateControls();
 
   let score = calcScore();
   message.textContent = "כל הכבוד! הרכבת את התמונה ב-" + moves + " צעדים ו-" +
@@ -404,6 +425,15 @@ function updateBoard() {
   progressBar.textContent = percent + "%";
 }
 
+// Buttons and the pause cover, by the state of the game
+function updateControls() {
+  undoBtn.disabled = !canPlay() || moveHistory.length === 0;
+  hintBtn.disabled = !canPlay() || hintTimer !== null;
+  pauseBtn.disabled = !playing || !clockStarted || settingsOpen;
+  pauseBtn.textContent = isPaused ? "המשך" : "השהה";
+  pauseCover.classList.toggle("hidden", !isPaused);
+}
+
 // Max board width from the single constant above (CSS keeps it responsive)
 function setPageSizes() {
   document.documentElement.style.setProperty("--board-max-width", BOARD_MAX_WIDTH + "px");
@@ -466,12 +496,14 @@ function openSettings() {
   }
   settingsOpen = true;
   stopClock();
+  endHint();
 
   draftSettings = Object.assign({}, settings);
   markSelected(document.getElementById("levelChoices"), draftSettings.level);
   markSelected(document.getElementById("pictureChoices"), draftSettings.picture);
   showNumbersInput.checked = draftSettings.showNumbers;
   settingsOverlay.classList.remove("hidden");
+  updateControls();
 }
 
 function saveSettings() {
@@ -490,12 +522,13 @@ function saveSettings() {
   }
 }
 
-// Close the window; resume the clock only if a game is running and already started
+// Close the window; resume the clock only if a game is running, started and not paused
 function closeSettings(resumeClock) {
   settingsOpen = false;
   draftSettings = null;
   settingsOverlay.classList.add("hidden");
-  if (resumeClock && playing && clockStarted) {
+  if (resumeClock && playing && clockStarted && !isPaused) {
     startClock();
   }
+  updateControls();
 }

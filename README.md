@@ -35,6 +35,7 @@ Each way keeps its own users and scores.
 - `js/pages/` - page logic
 - `js/games/` - game logic
 - `media/` - images and sounds
+- `starPlay-offline/` - builds `starPlay.zip`, a copy to send that runs without a server (double-click `CLICK-ME.bat`, Windows)
 
 No libraries - plain HTML, CSS and JavaScript only.
 

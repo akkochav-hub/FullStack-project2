@@ -17,6 +17,7 @@
     <div id="controls">
       <button id="settingsBtn">⚙️ הגדרות משחק</button>
       <button id="startBtn">משחק חדש</button>
+      <button id="pauseBtn" disabled>השהה</button>
       <button id="undoBtn">↶ ביטול</button>
       <button id="hintBtn">💡 רמז</button>
     </div>
@@ -36,6 +37,9 @@
     <div id="boardWrap">
       <!-- Picture pieces - built by slide-puzzle.js -->
       <div id="board"></div>
+
+      <!-- Hides the pieces while the game is paused -->
+      <div id="pauseCover" class="hidden">⏸ המשחק מושהה</div>
 
       <!-- Settings window - the choices are built by slide-puzzle.js -->
       <div id="settingsOverlay" class="hidden">

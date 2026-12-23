@@ -57,6 +57,25 @@ h2, #message, #instructions {
   border-radius: 10px;
 }
 
+/* Pause and the settings window stop the clock, so both hide the pieces completely */
+#pauseCover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-gold);
+  background-color: var(--dark-blue);
+  border-radius: 10px;
+}
+
+#settingsOverlay {
+  background-color: var(--dark-blue);
+}
+
 /* One piece of the picture - left/top changes slide it */
 .tile {
   position: absolute;
