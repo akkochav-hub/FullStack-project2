@@ -9,6 +9,9 @@ const OPENED_AS_FILE = window.location.protocol === "file:";
 
 // Create the login cookie
 function setLoginCookie(id) {
+  if (id !== GUEST_ID) {
+    clearGuestUser();
+  }
   if (OPENED_AS_FILE) {
     setLoginInStorage(id);
     return;
@@ -16,8 +19,9 @@ function setLoginCookie(id) {
   document.cookie = LOGIN_COOKIE + "=" + id + "; max-age=" + LOGIN_SECONDS + "; path=/";
 }
 
-// Delete the login cookie
+// Delete the login cookie and any temporary guest data
 function clearLoginCookie() {
+  clearGuestUser();
   if (OPENED_AS_FILE) {
     localStorage.removeItem(LOGIN_STORAGE_KEY);
     return;

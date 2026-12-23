@@ -14,7 +14,7 @@
 לכל דרך יש משתמשים ושיאים נפרדים.
 
 ## עמודים
-- ‏`index.html` ‏- כניסה
+- ‏`index.html` ‏- כניסה (כולל כניסה כאורח)
 - ‏`html/register.html` ‏- הרשמה
 - ‏`html/apps.html` ‏- רשימת המשחקים ונתוני המשתמש
 - ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה, פריטים וצבע רקע)
@@ -28,6 +28,7 @@
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
   settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - נשמר מחלון ההגדרות של כל משחק.
   המפתח `nextUserId`: ה-id של המשתמש החדש הבא.
+  המפתח `guestUser`: משתמש זמני למצב אורח (id `"guest"`, נמחק ביציאה או בכניסת משתמש רגיל).
   כל הגישה לנתונים עוברת דרך פונקציות העזר ב-`js/common/storage.js`.
 - ‏**עוגייה** ‏- `currentUserId`: ה-id של המשתמש המחובר, לשעה.
   בפתיחה ישירה מקובץ: במקום זה, המפתח `currentUserSession` ב-localStorage (id ושעת הסיום).

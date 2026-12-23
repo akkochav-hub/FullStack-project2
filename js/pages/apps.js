@@ -43,6 +43,9 @@ function createStatCard(title, items) {
     if (item.small) {
       value.className = "stat-small";
     }
+    if (item.ltr) {
+      value.dir = "ltr";
+    }
     value.textContent = item.value;
 
     let label = document.createElement("span");
@@ -61,10 +64,16 @@ function createStatCard(title, items) {
 function showUserStats() {
   let box = document.getElementById("userStats");
 
-  box.appendChild(createStatCard("👤 פעילות", [
-    { label: "כניסות", value: currentUser.loginCount },
-    { label: "כניסה אחרונה", value: currentUser.lastLogin || "-", small: true }
-  ]));
+  if (isGuest(currentUser)) {
+    box.appendChild(createStatCard("👤 אורח", [
+      { label: "השיאים זמניים עד היציאה", value: "מצב אורח", small: true }
+    ]));
+  } else {
+    box.appendChild(createStatCard("👤 פעילות", [
+      { label: "כניסות", value: currentUser.loginCount },
+      { label: "כניסה אחרונה", value: currentUser.lastLogin || "-", small: true, ltr: true }
+    ]));
+  }
 
   playableGames.forEach(function (game) {
     let stats = currentUser.games[game.key];

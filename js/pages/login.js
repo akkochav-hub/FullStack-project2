@@ -57,6 +57,13 @@ function showError(text) {
   loginMessage.className = "message-error";
 }
 
+// Guest login: create a fresh temporary guest user and enter the games page
+document.getElementById("guestBtn").addEventListener("click", function () {
+  createGuestUser();
+  setLoginCookie(GUEST_ID);
+  window.location.href = "html/apps.html";
+});
+
 // Show or hide the password
 let showPasswordSwitch = document.getElementById("showPassword");
 showPasswordSwitch.addEventListener("change", function () {

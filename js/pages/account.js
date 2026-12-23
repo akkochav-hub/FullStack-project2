@@ -1,6 +1,10 @@
 // Account page - edit name, email and password. The username is permanent.
 
 let currentUser = requireLogin();
+if (isGuest(currentUser)) {
+  window.location.replace("apps.html");
+  currentUser = null;
+}
 
 let accountForm = document.getElementById("accountForm");
 let accountMessage = document.getElementById("message");

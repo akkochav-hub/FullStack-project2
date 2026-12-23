@@ -34,6 +34,11 @@ registerForm.addEventListener("submit", function (event) {
 
   createUser(fullName, username, email, password);
 
+  // If a guest opened registration directly, clear the guest session before going to login
+  if (isGuest(getLoggedInUser())) {
+    clearLoginCookie();
+  }
+
   registerMessage.textContent = "נרשמת בהצלחה! מעביר לכניסה...";
   registerMessage.className = "message-success";
   setTimeout(function () {

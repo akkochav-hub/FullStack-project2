@@ -26,7 +26,7 @@ function buildHeader() {
   header.appendChild(brand);
 
   let user = getLoggedInUser();
-  if (user === null) {
+  if (user === null || window.location.search === "?logout") {
     return;
   }
 
@@ -38,9 +38,11 @@ function buildHeader() {
   userBox.appendChild(greeting);
 
   let headerLinks = [
-    { text: "משחקים", page: "html/apps.html" },
-    { text: "פרטי משתמש", page: "html/account.html" }
+    { text: "משחקים", page: "html/apps.html" }
   ];
+  if (!isGuest(user)) {
+    headerLinks.push({ text: "פרטי משתמש", page: "html/account.html" });
+  }
   for (let headerLink of headerLinks) {
     let link = document.createElement("a");
     link.textContent = headerLink.text;

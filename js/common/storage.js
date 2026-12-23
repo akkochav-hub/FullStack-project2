@@ -2,6 +2,7 @@
 //
 // key "users":      an object of all users, by id: { "1": {...}, "2": {...} }
 // key "nextUserId": the id the next new user will get
+// key "guestUser":  temporary user object for guest mode (id "guest", same shape, deleted on logout or regular login)
 //
 // Each user:
 //   id (permanent), username (permanent), fullName, email, password,
@@ -12,6 +13,12 @@
 const MIN_PASSWORD_LENGTH = 6;
 const MAX_FAILED_LOGINS = 3;
 const BLOCK_MINUTES = 5;
+const GUEST_ID = "guest";
+const GUEST_STORAGE_KEY = "guestUser";
+
+function isGuest(user) {
+  return user !== null && user.id === GUEST_ID;
+}
 
 // Build an empty stats object ({ best: 0, plays: 0 }) for every playable game
 function emptyGames() {
@@ -101,10 +108,62 @@ function takeNextUserId() {
   return String(next);
 }
 
+// ---------- guest user (separate key, never stored inside users) ----------
+
+// Create and save a fresh temporary guest user, resetting any previous guest data
+function createGuestUser() {
+  let guest = {
+    id: GUEST_ID,
+    username: GUEST_ID,
+    fullName: "אורח",
+    email: "",
+    password: "",
+    failedLogins: 0,
+    blockedUntil: 0,
+    loginCount: 0,
+    lastLogin: "",
+    games: emptyGames()
+  };
+  localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(guest));
+  return guest;
+}
+
+// Return the temporary guest user, or null if none
+function loadGuestUser() {
+  let saved = localStorage.getItem(GUEST_STORAGE_KEY);
+  if (saved === null) {
+    return null;
+  }
+  let guest = JSON.parse(saved);
+  let changed = false;
+  if (guest.games === undefined) {
+    guest.games = {};
+    changed = true;
+  }
+  for (let game of getPlayableGames()) {
+    if (guest.games[game.key] === undefined) {
+      guest.games[game.key] = { best: 0, plays: 0 };
+      changed = true;
+    }
+  }
+  if (changed) {
+    localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(guest));
+  }
+  return guest;
+}
+
+// Delete the temporary guest data
+function clearGuestUser() {
+  localStorage.removeItem(GUEST_STORAGE_KEY);
+}
+
 // ---------- reading ----------
 
 // Return one user by id, or null
 function getUserById(id) {
+  if (id === GUEST_ID) {
+    return loadGuestUser();
+  }
   let user = loadUsers()[id];
   if (user === undefined) {
     return null;
@@ -153,6 +212,15 @@ function blockedMinutesLeft(user) {
 
 // Load the users, let change(user) update one user, save. Returns the user.
 function updateUser(id, change) {
+  if (id === GUEST_ID) {
+    let guest = loadGuestUser();
+    if (guest === null) {
+      return null;
+    }
+    change(guest);
+    localStorage.setItem(GUEST_STORAGE_KEY, JSON.stringify(guest));
+    return guest;
+  }
   let users = loadUsers();
   let user = users[id];
   change(user);

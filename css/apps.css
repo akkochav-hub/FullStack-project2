@@ -52,7 +52,6 @@ h2 {
 .stat-item b.stat-small {
   font-size: 14px;
   line-height: 1.8;
-  direction: ltr;
 }
 
 .stat-item span {

@@ -12,7 +12,7 @@ Open `index.html` with Live Server in VS Code, or double-click it (Chrome / Edge
 Each way keeps its own users and scores.
 
 ## Pages
-- `index.html` - login
+- `index.html` - login (and guest mode)
 - `html/register.html` - registration
 - `html/apps.html` - games list and user stats
 - `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level, objects and board background)
@@ -26,6 +26,7 @@ Each way keeps its own users and scores.
   loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
   settings: { catchStars: { level, good, bad, background }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - saved from each game's settings window.
   Key `nextUserId`: the id for the next new user.
+  Key `guestUser`: temporary user object for guest mode (id `"guest"`, deleted on logout or regular login).
   All access goes through the helper functions in `js/common/storage.js`.
 - **cookie** - `currentUserId`: the logged-in user's id, for one hour.
   Opened directly from a file: key `currentUserSession` in localStorage instead (id and end time).
