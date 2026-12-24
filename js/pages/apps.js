@@ -110,7 +110,14 @@ function showGames() {
 
     let icon = document.createElement("div");
     icon.className = "game-icon";
-    icon.textContent = game.icon;
+    if (game.iconImage) {
+      let image = document.createElement("img");
+      image.src = "../media/images/" + game.iconImage;
+      image.alt = "";
+      icon.appendChild(image);
+    } else {
+      icon.textContent = game.icon;
+    }
 
     let heading = document.createElement("h3");
     heading.textContent = game.title;

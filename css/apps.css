@@ -99,6 +99,13 @@ h2 {
   font-size: 48px;
 }
 
+/* A picture icon takes the size of the emoji icons */
+.game-icon img {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: middle;
+}
+
 .game-card.disabled {
   opacity: 0.55;
   filter: grayscale(60%);
