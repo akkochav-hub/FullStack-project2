@@ -14,7 +14,7 @@ const BOARD_WIDTHS = {
 };
 
 // Smallest cell (pixels) that a finger can hit; a larger board scrolls
-const MIN_CELL = { easy: 0, medium: 0, hard: 30 };
+const MIN_CELL = { easy: 0, medium: 30, hard: 30 };
 
 const MINES = {
   bomb:   { name: "מוקש",  emoji: "💣" },

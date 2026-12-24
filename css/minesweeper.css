@@ -59,7 +59,7 @@ h2, #message, #instructions {
   margin-top: 12px;
 }
 
-/* On a narrow screen the hard board is larger than the screen and scrolls here */
+/* On a narrow screen the medium and hard boards are larger than the screen and scroll here */
 #boardScroll {
   width: 100%;
   height: 100%;
@@ -75,8 +75,9 @@ h2, #message, #instructions {
   direction: ltr;
   width: 100%;
   height: 100%;
-  min-width: calc(var(--board-size) * var(--min-cell));
-  min-height: calc(var(--board-size) * var(--min-cell));
+  /* Room for the smallest cells, with the 3px gaps and the padding */
+  min-width: calc(var(--board-size) * (var(--min-cell) + 3px) + 9px);
+  min-height: calc(var(--board-size) * (var(--min-cell) + 3px) + 9px);
   gap: 3px;
   padding: 6px;
   background-color: var(--board-frame);

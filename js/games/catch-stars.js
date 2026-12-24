@@ -90,6 +90,7 @@ let frameTimer = null;
 let newObjectTimer = null;
 let boardScale = 1;              // 1 = full size, less on a narrow screen
 let dragX = null;                // last place of the dragging finger
+let dragPointerId = null;        // which finger drags; other fingers are ignored
 let arrowTimer = null;           // active while an arrow button is held
 
 setPageSizes();
@@ -123,12 +124,16 @@ gameArea.addEventListener("pointerdown", function (event) {
   if (event.pointerType === "mouse" || !canMove() || !CONTROLS[settings.control].drag) {
     return;
   }
+  if (dragPointerId !== null) {
+    return;
+  }
+  dragPointerId = event.pointerId;
   dragX = event.clientX;
   gameArea.setPointerCapture(event.pointerId);
 });
 
 gameArea.addEventListener("pointermove", function (event) {
-  if (dragX === null || !canMove()) {
+  if (event.pointerId !== dragPointerId || !canMove()) {
     return;
   }
   moveBasket((event.clientX - dragX) / boardScale);
@@ -136,8 +141,8 @@ gameArea.addEventListener("pointermove", function (event) {
   drawGame();
 });
 
-gameArea.addEventListener("pointerup", stopDrag);
-gameArea.addEventListener("pointercancel", stopDrag);
+gameArea.addEventListener("pointerup", endDrag);
+gameArea.addEventListener("pointercancel", endDrag);
 
 addArrowButton("leftArrowBtn", -BASKET_STEP);
 addArrowButton("rightArrowBtn", BASKET_STEP);
@@ -199,6 +204,14 @@ function moveBasket(step) {
 
 function stopDrag() {
   dragX = null;
+  dragPointerId = null;
+}
+
+// A finger left the board: stop only if it is the dragging one
+function endDrag(event) {
+  if (event.pointerId === dragPointerId) {
+    stopDrag();
+  }
 }
 
 // A short press moves one step; holding the button keeps moving
@@ -219,6 +232,9 @@ function addArrowButton(buttonId, step) {
 
   button.addEventListener("pointerdown", function (event) {
     event.preventDefault();
+    if (!canMove()) {
+      return;
+    }
     stopArrow();
     moveStep();
     arrowTimer = setTimeout(repeat, ARROW_HOLD_MS);
@@ -306,9 +322,12 @@ function startTimers() {
   frameTimer = setInterval(updateGame, FRAME_MS);
 }
 
+// Pause or end: stop the game timers, and also a drag or a held arrow button
 function stopTimers() {
   clearInterval(newObjectTimer);
   clearInterval(frameTimer);
+  stopDrag();
+  stopArrow();
 }
 
 function removeAllObjects() {
