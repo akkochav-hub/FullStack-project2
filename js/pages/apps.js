@@ -1,4 +1,4 @@
-// Games page - user stats, game cards and high-score table
+// Games page - game cards, user stats and high-score table
 // Built from the single GAMES list in games-list.js
 
 let currentUser = requireLogin();
@@ -10,8 +10,8 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 let sortBySelect = document.getElementById("sortBy");
 
 if (currentUser !== null) {
-  showUserStats();
   showGames();
+  showUserStats();
   buildScoresControls();
   buildScoresHeader();
   showScores(playableGames[0].key);
@@ -22,7 +22,19 @@ sortBySelect.addEventListener("change", function (event) {
   showScores(event.target.value);
 });
 
-// Build one grouped card in the personal stats section
+// Add one row to a table body, a cell for each value, and return the row
+function addTableRow(tableBody, values) {
+  let row = document.createElement("tr");
+  values.forEach(function (value) {
+    let cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+  });
+  tableBody.appendChild(row);
+  return row;
+}
+
+// Build the login info card: a title, and values with a label below each
 function createStatCard(title, items) {
   let card = document.createElement("div");
   card.className = "stat";
@@ -60,27 +72,24 @@ function createStatCard(title, items) {
   return card;
 }
 
-// Show the logged-in user's activity and per-game stats
+// Show the logged-in user's login info, and a row of results for every game
 function showUserStats() {
-  let box = document.getElementById("userStats");
-
+  let activity = document.getElementById("userActivity");
   if (isGuest(currentUser)) {
-    box.appendChild(createStatCard("👤 אורח", [
+    activity.appendChild(createStatCard("👤 אורח", [
       { label: "השיאים זמניים עד היציאה", value: "מצב אורח", small: true }
     ]));
   } else {
-    box.appendChild(createStatCard("👤 פעילות", [
+    activity.appendChild(createStatCard("👤 פעילות", [
       { label: "כניסות", value: currentUser.loginCount },
       { label: "כניסה אחרונה", value: currentUser.lastLogin || "-", small: true, ltr: true }
     ]));
   }
 
+  let statsBody = document.getElementById("statsBody");
   playableGames.forEach(function (game) {
     let stats = currentUser.games[game.key];
-    box.appendChild(createStatCard(game.icon + " " + game.title, [
-      { label: "שיא", value: stats.best },
-      { label: "משחקים", value: stats.plays }
-    ]));
+    addTableRow(statsBody, [game.icon + " " + game.title, stats.best, stats.plays]);
   });
 }
 
@@ -175,11 +184,6 @@ function showScores(sortKey) {
   tableBody.innerHTML = "";
 
   players.forEach(function (player, index) {
-    let row = document.createElement("tr");
-    if (player.id === currentUser.id) {
-      row.className = "me";
-    }
-
     let place = index < MEDALS.length ? MEDALS[index] : index + 1;
     let totalPlays = 0;
     let cells = [place, player.fullName];
@@ -192,12 +196,9 @@ function showScores(sortKey) {
 
     cells.push(totalPlays, player.loginCount, player.lastLogin || "-");
 
-    cells.forEach(function (text) {
-      let cell = document.createElement("td");
-      cell.textContent = text;
-      row.appendChild(cell);
-    });
-
-    tableBody.appendChild(row);
+    let row = addTableRow(tableBody, cells);
+    if (player.id === currentUser.id) {
+      row.className = "me";
+    }
   });
 }

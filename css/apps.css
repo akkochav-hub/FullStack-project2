@@ -3,12 +3,19 @@ h2 {
 }
 
 /* User stats */
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
+#userStats {
   margin-bottom: 30px;
+}
+
+#userStats table {
+  max-width: 420px;
+}
+
+/* Card with the login info, above the table */
+#userActivity {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
 }
 
 .stat {
@@ -164,5 +171,36 @@ tbody tr.me {
   #tableScroll th,
   #tableScroll td {
     white-space: nowrap;
+  }
+}
+
+/* Narrow screens: two smaller game cards in a row */
+@media (max-width: 700px) {
+  .games {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .game-card {
+    padding: 12px 8px;
+  }
+
+  .game-card h3 {
+    font-size: 17px;
+  }
+
+  .game-card p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .game-icon {
+    font-size: 36px;
+  }
+
+  .badge {
+    position: static;
+    display: inline-block;
+    margin-top: 8px;
   }
 }

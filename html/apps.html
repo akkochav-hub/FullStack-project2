@@ -6,19 +6,32 @@
   <link rel="stylesheet" href="../css/main.css">
   <link rel="stylesheet" href="../css/apps.css">
   <link rel="icon" href="../media/images/logo.png">
+  <link rel="manifest" href="../manifest.json">
   <title>starPlay - משחקים</title>
 </head>
 <body>
   <!-- Header and footer are filled by layout.js -->
   <header id="site-header"></header>
   <main>
-    <!-- Logged-in user's stats - filled by apps.js -->
-    <h2>האזור האישי</h2>
-    <section id="userStats" class="stats"></section>
-
     <!-- Game cards - filled by apps.js -->
     <h2>המשחקים שלנו</h2>
     <section id="gamesList" class="games"></section>
+
+    <!-- Logged-in user's stats - filled by apps.js -->
+    <h2>האזור האישי</h2>
+    <section id="userStats">
+      <div id="userActivity"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>משחק</th>
+            <th>שיא</th>
+            <th>משחקים</th>
+          </tr>
+        </thead>
+        <tbody id="statsBody"></tbody>
+      </table>
+    </section>
 
     <!-- High-score table of all users - filled by apps.js -->
     <h2>טבלת שיאים</h2>
